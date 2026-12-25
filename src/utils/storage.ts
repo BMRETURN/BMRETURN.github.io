@@ -9,7 +9,7 @@ const STORAGE_KEY = 'minimal_homepage_profile_v3';
 
 const VALID_TEMPLATES: TemplateId[] = ['classic', 'bento', 'readcv', 'sidebar', 'editorial'];
 const VALID_FONTS: FontStyleId[] = ['outfit', 'serif', 'mono'];
-const VALID_ACCENTS: SiteSettings['accent'][] = ['navy', 'ink', 'indigo', 'forest'];
+const VALID_ACCENTS: SiteSettings['accent'][] = ['plum', 'navy', 'forest', 'ink'];
 const VALID_SECTIONS: SectionKey[] = ['news', 'experience', 'papers', 'honors'];
 
 export function getDefaultProfile(): ProfileData {

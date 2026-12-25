@@ -100,10 +100,10 @@ const ACCENT_OPTIONS: Array<{
   label: string;
   color: string;
 }> = [
-  { id: 'navy', label: '学术深蓝', color: '#204967' },
-  { id: 'ink', label: '极简墨黑', color: '#18181b' },
-  { id: 'indigo', label: '沉静靛蓝', color: '#3730a3' },
-  { id: 'forest', label: '松石森绿', color: '#166534' },
+  { id: 'plum', label: '港中深紫 / 南开紫 (推荐)', color: '#7e1a6b' },
+  { id: 'navy', label: '经典学术蓝', color: '#224b8d' },
+  { id: 'forest', label: '中大森绿', color: '#166534' },
+  { id: 'ink', label: '极简墨黑', color: '#27272a' },
 ];
 
 export const EditorStudio: React.FC<EditorStudioProps> = ({

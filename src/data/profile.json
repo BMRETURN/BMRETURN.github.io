@@ -334,9 +334,9 @@
   "settings": {
     "template": "classic",
     "theme": "light",
-    "accent": "navy",
+    "accent": "plum",
     "fontStyle": "outfit",
-    "sectionOrder": ["news", "experience", "papers", "honors"],
+    "sectionOrder": ["news", "papers", "experience", "honors"],
     "showSections": {
       "news": true,
       "experience": true,

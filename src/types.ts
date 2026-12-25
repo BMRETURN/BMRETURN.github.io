@@ -100,7 +100,7 @@ export type SectionKey = 'news' | 'experience' | 'papers' | 'honors';
 export interface SiteSettings {
   template: TemplateId;
   theme: 'light' | 'dark';
-  accent: 'navy' | 'ink' | 'indigo' | 'forest';
+  accent: 'plum' | 'navy' | 'forest' | 'ink';
   fontStyle: FontStyleId;
   sectionOrder: SectionKey[];
   showSections: {
