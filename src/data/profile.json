@@ -1,0 +1,224 @@
+{
+  "basics": {
+    "name": "林知远",
+    "englishName": "Zhiyuan Lin",
+    "role": "M.S. Student in Computer Science",
+    "affiliation": "Tsinghua University",
+    "secondaryRole": "Research Intern",
+    "secondaryAffiliation": "ByteDance Seed",
+    "location": "Beijing, China",
+    "status": "Open to Research Collaboration",
+    "avatarUrl": "",
+    "bio": "我是林知远，目前在清华大学计算机科学与技术系攻读硕士学位。我的研究主要围绕多模态大语言模型、推理系统加速与自主智能体展开。\n\n现阶段我重点关注长上下文视觉推理中的动态稀疏架构，以及高效可复现的大模型训练与评测方法。欢迎通过邮件交流学术想法或合作机会。",
+    "bioEn": "I'm Zhiyuan Lin, an M.S. student in the Department of Computer Science and Technology at Tsinghua University. My research focuses on multimodal large language models, inference systems, and autonomous agents.\n\nCurrently, I study dynamic sparse architectures for long-horizon visual reasoning and efficient evaluation pipelines. I'm always happy to exchange research ideas or chat via email.",
+    "interests": [
+      "Multimodal LLMs",
+      "Inference Systems",
+      "Autonomous Agents",
+      "Efficient AI"
+    ],
+    "highlightAuthorNames": ["Zhiyuan Lin", "Z. Lin", "林知远"],
+    "links": {
+      "email": "zhiyuan.lin@example.edu.cn",
+      "scholar": "https://scholar.google.com/",
+      "github": "https://github.com/zhiyuanlin",
+      "linkedin": "https://linkedin.com/",
+      "twitter": "https://x.com/",
+      "cv": ""
+    }
+  },
+  "news": [
+    {
+      "id": "news-1",
+      "date": "02/2026",
+      "content": "One paper (SparseThink) accepted to CVPR 2026 as an Oral presentation."
+    },
+    {
+      "id": "news-2",
+      "date": "10/2025",
+      "content": "Awarded the National Scholarship (Top 1%) by the Ministry of Education."
+    },
+    {
+      "id": "news-3",
+      "date": "09/2025",
+      "content": "One paper (KV-Sketch) accepted to NeurIPS 2025 (Spotlight)."
+    },
+    {
+      "id": "news-4",
+      "date": "06/2025",
+      "content": "Joined ByteDance Seed as a Multimodal LLM Research Intern in Beijing."
+    },
+    {
+      "id": "news-5",
+      "date": "05/2025",
+      "content": "One paper accepted to ACL 2025 Findings."
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "school": "Tsinghua University",
+      "degree": "M.S., Dept. of Computer Science and Technology",
+      "advisor": "Advised by Prof. Wei Liu",
+      "startDate": "2024",
+      "endDate": "2027",
+      "logoUrl": "",
+      "url": "https://www.tsinghua.edu.cn/"
+    },
+    {
+      "id": "edu-2",
+      "school": "Tsinghua University",
+      "degree": "B.E., Computer Science and Technology",
+      "advisor": "Outstanding Graduate · GPA 3.92 / 4.00",
+      "startDate": "2020",
+      "endDate": "2024",
+      "logoUrl": "",
+      "url": "https://www.tsinghua.edu.cn/"
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-1",
+      "title": "SparseThink: Adaptive Token Routing for Long-Horizon Multimodal Reasoning",
+      "shortName": "SparseThink",
+      "keyword": "Multimodal Reasoning",
+      "authors": "Zhiyuan Lin*, Mingxuan Chen*, Hao Zhang, Wei Liu†",
+      "venue": "CVPR 2026",
+      "year": "2026",
+      "highlight": "Oral",
+      "selected": true,
+      "tldr": "SparseThink dynamically prunes redundant visual tokens during multi-step chain-of-thought reasoning via a lightweight router, achieving 2.4× inference speedup across five multimodal benchmarks.",
+      "abstract": "We propose SparseThink, a lightweight dynamic token routing framework that prunes redundant visual tokens during multi-step chain-of-thought reasoning, achieving 2.4x inference speedup with negligible accuracy degradation across five multimodal benchmarks.",
+      "imageUrl": "",
+      "links": {
+        "pdf": "https://arxiv.org/abs/2601.00001",
+        "code": "https://github.com/zhiyuanlin/sparsethink",
+        "arxiv": "https://arxiv.org/abs/2601.00001",
+        "project": "https://zhiyuanlin.github.io/sparsethink"
+      },
+      "bibtex": "@inproceedings{lin2026sparsethink,\n  title={SparseThink: Adaptive Token Routing for Long-Horizon Multimodal Reasoning},\n  author={Lin, Zhiyuan and Chen, Mingxuan and Zhang, Hao and Liu, Wei},\n  booktitle={CVPR},\n  year={2026}\n}"
+    },
+    {
+      "id": "paper-2",
+      "title": "KV-Sketch: Sub-Linear Memory Compression for Streaming Agent Workflows",
+      "shortName": "KV-Sketch",
+      "keyword": "Inference Systems",
+      "authors": "Zhiyuan Lin, Yifan Wang, Jingjing Xu†",
+      "venue": "NeurIPS 2025",
+      "year": "2025",
+      "highlight": "Spotlight",
+      "selected": true,
+      "tldr": "A query-aware low-rank sketching mechanism for key-value caches in long-running tool-use agents, cutting peak GPU memory by 68% under 128K context workloads.",
+      "abstract": "KV-Sketch introduces a query-aware low-rank sketching mechanism for key-value caches in long-running tool-use agents, reducing peak GPU memory by 68% under 128K context workloads.",
+      "imageUrl": "",
+      "links": {
+        "pdf": "https://arxiv.org/abs/2505.00002",
+        "code": "https://github.com/zhiyuanlin/kv-sketch",
+        "arxiv": "https://arxiv.org/abs/2505.00002"
+      },
+      "bibtex": "@inproceedings{lin2025kvsketch,\n  title={KV-Sketch: Sub-Linear Memory Compression for Streaming Agent Workflows},\n  author={Lin, Zhiyuan and Wang, Yifan and Xu, Jingjing},\n  booktitle={NeurIPS},\n  year={2025}\n}"
+    },
+    {
+      "id": "paper-3",
+      "title": "Evaluating Tool-Augmented Code Agents in Real-World Repository Maintenance",
+      "shortName": "RepoAgent-Eval",
+      "keyword": "Coding Agents",
+      "authors": "Hao Zhang, Zhiyuan Lin, Rui Li, Wei Liu†",
+      "venue": "ACL 2025 Findings",
+      "year": "2025",
+      "highlight": "",
+      "selected": false,
+      "tldr": "A diagnostic benchmark analyzing failure modes of repository-level software engineering agents across 600 real-world pull requests.",
+      "abstract": "A systematic benchmark and diagnostic study analyzing failure modes of repository-level software engineering agents across 600 real-world pull requests.",
+      "imageUrl": "",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2502.00003",
+        "code": "https://github.com/zhiyuanlin/repo-agent-eval"
+      },
+      "bibtex": "@inproceedings{zhang2025evaluating,\n  title={Evaluating Tool-Augmented Code Agents in Real-World Repository Maintenance},\n  author={Zhang, Hao and Lin, Zhiyuan and Li, Rui and Liu, Wei},\n  booktitle={Findings of ACL},\n  year={2025}\n}"
+    }
+  ],
+  "internships": [
+    {
+      "id": "intern-1",
+      "company": "ByteDance Seed",
+      "role": "MLLM Research Intern",
+      "team": "Multimodal Reasoning",
+      "location": "Beijing",
+      "startDate": "06/2025",
+      "endDate": "02/2026",
+      "logoUrl": "",
+      "url": "https://seed.bytedance.com/",
+      "highlights": [
+        "负责长上下文视觉推理模型的稀疏注意力与动态 Token 路由算法研发，相关工作发表于 CVPR 2026 (Oral)。",
+        "设计并落地多机多卡评测与推理加速管线，将高分辨率图文基准测试吞吐提升 2.1 倍。"
+      ]
+    },
+    {
+      "id": "intern-2",
+      "company": "Microsoft Research Asia",
+      "role": "Research Intern",
+      "team": "Systems & Networking Group",
+      "location": "Beijing",
+      "startDate": "07/2024",
+      "endDate": "01/2025",
+      "logoUrl": "",
+      "url": "https://www.msra.cn/",
+      "highlights": [
+        "探索长周期 Agent 场景下的 KV Cache 压缩与调度策略，提出 KV-Sketch 方法并发表于 NeurIPS 2025。",
+        "基于 Triton 与 CUDA 编写核心算子，在 A100 集群上验证端到端延迟收益。"
+      ]
+    }
+  ],
+  "honors": [
+    {
+      "id": "honor-1",
+      "title": "国家奖学金 (National Scholarship)",
+      "issuer": "Ministry of Education of China",
+      "date": "10/2025",
+      "level": "Top 1%",
+      "description": "研究生阶段综合测评与科研成果排名年级前 1%",
+      "logoUrl": ""
+    },
+    {
+      "id": "honor-2",
+      "title": "ICPC Asia Regional Contest — Gold Medal",
+      "issuer": "ICPC Foundation",
+      "date": "11/2024",
+      "level": "Gold Medal",
+      "description": "Ranked 4th in the regional finals",
+      "logoUrl": ""
+    },
+    {
+      "id": "honor-3",
+      "title": "清华大学优秀毕业生",
+      "issuer": "Tsinghua University",
+      "date": "06/2024",
+      "level": "Honor",
+      "description": "Undergraduate GPA 3.92 / 4.00 · Outstanding Thesis",
+      "logoUrl": ""
+    },
+    {
+      "id": "honor-4",
+      "title": "学业优秀一等奖学金",
+      "issuer": "Tsinghua University",
+      "date": "2021–2024",
+      "level": "",
+      "description": "连续三年获得本科生综合优秀奖学金",
+      "logoUrl": ""
+    }
+  ],
+  "settings": {
+    "template": "classic",
+    "theme": "light",
+    "accent": "navy",
+    "fontStyle": "outfit",
+    "sectionOrder": ["news", "experience", "papers", "honors"],
+    "showSections": {
+      "news": true,
+      "experience": true,
+      "papers": true,
+      "honors": true
+    }
+  }
+}
