@@ -140,7 +140,7 @@
       "selected": true,
       "tldr": "Introduces **OmniVCHall** (823 videos, 9,027 QA pairs across 8 fine-grained hallucination types) and **TriCD**, a parameter-free three-path contrastive decoding framework improving video MLLM accuracy by **>10%** on Qwen3-VL-8B-Instruct.",
       "abstract": "We investigate compositional hallucinations caused by coupled spatiotemporal factors in video MLLMs. We build OmniVCHall with 8 fine-grained hallucination categories and adversarial options to prevent shortcut reasoning, and propose TriCD, a three-path contrastive decoding framework calibrated via reinforcement learning without updating backbone parameters.",
-      "imageUrl": "",
+      "imageUrl": "https://raw.githubusercontent.com/BMRETURN/OmniVCHall/main/assets/framework.png",
       "links": {
         "code": "https://github.com/BMRETURN/OmniVCHall",
         "dataset": "https://huggingface.co/datasets/BMReturn/OmniVCHall"
@@ -231,7 +231,7 @@
       "selected": true,
       "tldr": "Models multi-mode passenger flow across transportation hubs via spatial-temporal dynamic graph neural networks.",
       "abstract": "",
-      "imageUrl": "",
+      "imageUrl": "https://raw.githubusercontent.com/BMRETURN/MM-STFlowNet/main/assets/Framework.png",
       "links": {
         "code": "https://github.com/BMRETURN/MM-STFlowNet"
       },

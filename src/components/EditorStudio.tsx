@@ -42,7 +42,7 @@ import {
   SiteSettings,
   TemplateId,
 } from '../types';
-import { createId, getInitials, moveItem } from '../utils/helpers';
+import { compressImageFile, createId, getInitials, moveItem } from '../utils/helpers';
 import {
   clearSavedProfile,
   exportProfileJson,
@@ -205,21 +205,32 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
     });
   };
 
-  const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 2 * 1024 * 1024) {
-      showToast('图片过大，建议选择 2MB 以内的头像');
-      return;
+    try {
+      const compressed = await compressImageFile(file, 480);
+      updateBasics({ avatarUrl: compressed });
+      showToast('头像已更新并自动优化大小');
+    } catch {
+      showToast('头像读取失败，请重试');
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateBasics({ avatarUrl: reader.result });
-        showToast('头像已更新');
-      }
-    };
-    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  const handlePaperImageUpload = async (
+    paperId: string,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressed = await compressImageFile(file, 900);
+      updatePaper(paperId, { imageUrl: compressed });
+      showToast('论文配图已上传并自动压缩优化');
+    } catch {
+      showToast('图片读取失败，请重试');
+    }
     e.target.value = '';
   };
 
@@ -1191,13 +1202,49 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                             </div>
                           </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
-                            <label className="form-label">论文配图 / Teaser 图片 URL（可选）</label>
+                            <label className="form-label">论文配图 / Teaser 图（支持本地上传或图片 URL）</label>
+                            <div style={{ display: 'flex', gap: 6, marginBottom: 6, alignItems: 'center' }}>
+                              <label className="btn sm" style={{ cursor: 'pointer' }}>
+                                <Upload size={12} /> 上传本地配图
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  style={{ display: 'none' }}
+                                  onChange={(e) => handlePaperImageUpload(paper.id, e)}
+                                />
+                              </label>
+                              {paper.imageUrl && (
+                                <button
+                                  type="button"
+                                  className="btn sm"
+                                  onClick={() => updatePaper(paper.id, { imageUrl: '' })}
+                                >
+                                  清除配图
+                                </button>
+                              )}
+                            </div>
                             <input
                               className="form-input"
-                              placeholder="https://..."
+                              placeholder="https://raw.githubusercontent.com/..."
                               value={paper.imageUrl ?? ''}
                               onChange={(e) => updatePaper(paper.id, { imageUrl: e.target.value })}
                             />
+                            {paper.imageUrl && (
+                              <img
+                                src={paper.imageUrl}
+                                alt="preview"
+                                style={{
+                                  marginTop: 8,
+                                  maxHeight: 110,
+                                  maxWidth: '100%',
+                                  objectFit: 'contain',
+                                  borderRadius: 6,
+                                  border: '1px solid var(--border)',
+                                  background: '#fff',
+                                  padding: 4,
+                                }}
+                              />
+                            )}
                           </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
                             <label className="form-label">TL;DR 一句话总结</label>
