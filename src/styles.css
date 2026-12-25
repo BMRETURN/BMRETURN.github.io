@@ -26,6 +26,7 @@
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08);
 
   --font-acad: 'Trebuchet MS', 'Noto Sans SC', Helvetica, Arial, sans-serif;
+  --font-outfit: 'Outfit', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif-display: Georgia, 'Noto Serif SC', 'Songti SC', serif;
   --font-mono: 'JetBrains Mono', Monaco, Consolas, monospace;
   --font-body: var(--font-acad);
@@ -91,11 +92,17 @@
   --acad-callout-border: #2e313a;
 }
 
-[data-font='serif'] {
-  --font-heading: var(--font-serif-display);
+[data-font='classic'] {
+  --font-body: var(--font-acad);
+  --font-heading: var(--font-acad);
 }
-[data-font='mono'] {
-  --font-heading: var(--font-mono);
+[data-font='outfit'] {
+  --font-body: var(--font-outfit);
+  --font-heading: var(--font-outfit);
+}
+[data-font='serif'] {
+  --font-body: var(--font-acad);
+  --font-heading: var(--font-serif-display);
 }
 
 * {
@@ -238,15 +245,136 @@ select {
   margin: 0 auto;
   padding: 36px 28px 72px;
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 52px;
+  grid-template-columns: 262px minmax(0, 1fr);
+  gap: 50px;
   align-items: start;
+}
+
+/* Single-Column Centered Variant */
+.homepage-shell[data-template='single'] .acad-main {
+  max-width: 840px;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.homepage-shell[data-template='single'] .acad-sidebar {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--acad-divider);
+}
+
+.homepage-shell[data-template='single'] .acad-avatar-wrap {
+  width: 124px;
+  height: 124px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.homepage-shell[data-template='single'] .acad-author-urls {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.homepage-shell[data-template='single'] .acad-identities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
 }
 
 /* Left Sticky Sidebar */
 .acad-sidebar {
   position: sticky;
   top: 84px;
+}
+
+.acad-sidebar-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.acad-identities {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--acad-border);
+}
+
+.acad-identity-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.acad-identity-icon {
+  color: var(--acad-accent);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.acad-identity-text {
+  min-width: 0;
+  line-height: 1.38;
+}
+
+.acad-identity-role {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--acad-heading);
+}
+
+.acad-identity-affil {
+  font-size: 12.8px;
+  color: var(--acad-muted);
+}
+
+.acad-identity-affil a {
+  color: var(--acad-muted);
+}
+
+.acad-identity-affil a:hover {
+  color: var(--acad-link);
+}
+
+.acad-email-row {
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.acad-email-link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.acad-copy-mini {
+  border: 1px solid var(--acad-border);
+  background: var(--acad-surface);
+  color: var(--acad-muted);
+  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.acad-copy-mini:hover {
+  color: var(--acad-accent);
+  border-color: var(--acad-accent);
+}
+
+.acad-subhead {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--acad-heading);
 }
 
 .acad-avatar-wrap {
@@ -972,6 +1100,58 @@ select {
 .form-textarea.mono {
   font-family: var(--font-mono);
   font-size: 12px;
+}
+
+.rich-textarea-wrap {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.rich-textarea-wrap:focus-within {
+  border-color: var(--acad-accent);
+}
+
+.rich-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.rich-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rich-tool-btn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.rich-textarea-input {
+  border: none !important;
+  border-radius: 0 !important;
+  display: block;
+}
+
+.icon-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
 }
 
 .card-editor {

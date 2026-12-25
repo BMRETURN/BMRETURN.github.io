@@ -20,6 +20,8 @@ export interface ProfileBasics {
   secondaryAffiliationUrl?: string;
   location: string;
   status?: string;
+  statusDesc?: string;
+  statusDescEn?: string;
   avatarUrl: string;
   bio: string;
   bioEn?: string;
@@ -93,8 +95,8 @@ export interface HonorItem {
   logoUrl?: string;
 }
 
-export type TemplateId = 'classic' | 'bento' | 'readcv' | 'sidebar' | 'editorial';
-export type FontStyleId = 'outfit' | 'serif' | 'mono';
+export type TemplateId = 'sidebar' | 'single';
+export type FontStyleId = 'classic' | 'outfit' | 'serif';
 export type SectionKey = 'news' | 'experience' | 'papers' | 'honors';
 
 export interface SiteSettings {
@@ -102,6 +104,7 @@ export interface SiteSettings {
   theme: 'light' | 'dark';
   accent: 'plum' | 'navy' | 'forest' | 'ink';
   fontStyle: FontStyleId;
+  defaultPaperFilter?: 'all' | 'selected';
   sectionOrder: SectionKey[];
   showSections: {
     news: boolean;

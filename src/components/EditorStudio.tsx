@@ -13,23 +13,18 @@ import {
   FileCode2,
   GraduationCap,
   Monitor,
+  Moon,
   Palette,
   PanelLeft,
   Plus,
   RotateCcw,
   Send,
   Smartphone,
+  Sun,
   Trash2,
   Upload,
   User,
 } from 'lucide-react';
-import {
-  GitHubPublishConfig,
-  loadGitHubConfig,
-  publishProfileToGitHub,
-  saveGitHubConfig,
-  testGitHubConnection,
-} from '../utils/github';
 import {
   EducationItem,
   FontStyleId,
@@ -42,7 +37,19 @@ import {
   SiteSettings,
   TemplateId,
 } from '../types';
-import { compressImageFile, createId, getInitials, moveItem } from '../utils/helpers';
+import {
+  compressImageFile,
+  createId,
+  getInitials,
+  moveItem,
+} from '../utils/helpers';
+import {
+  GitHubPublishConfig,
+  loadGitHubConfig,
+  publishProfileToGitHub,
+  saveGitHubConfig,
+  testGitHubConnection,
+} from '../utils/github';
 import {
   clearSavedProfile,
   exportProfileJson,
@@ -50,6 +57,7 @@ import {
   getDefaultProfile,
 } from '../utils/storage';
 import { HomepageView } from './HomepageView';
+import { RichTextarea } from './RichTextarea';
 
 type EditorTab =
   | 'basics'
@@ -70,9 +78,9 @@ interface EditorStudioProps {
 
 const SECTION_LABELS: Record<SectionKey, string> = {
   news: '动态 (News)',
-  experience: '教育与实习 (Education & Experience)',
-  papers: '论文发表 (Publications)',
-  honors: '荣誉奖项 (Awards)',
+  papers: '论文发表 (Selected Publications)',
+  experience: '教育与研究/实习 (Experiences & Education)',
+  honors: '荣誉奖项 (Honors & Awards)',
 };
 
 const TEMPLATE_OPTIONS: Array<{
@@ -80,19 +88,25 @@ const TEMPLATE_OPTIONS: Array<{
   name: string;
   desc: string;
 }> = [
-  { id: 'classic', name: '经典学术卡片 (推荐)', desc: '参考 wd7ang.github.io：清爽白卡、海军蓝点缀、高信息密度' },
-  { id: 'bento', name: '圆角 Bento 卡片', desc: '更大圆角与留白，现代感更强的卡片主页' },
-  { id: 'readcv', name: '极简无框单栏', desc: '纯白窄栏、去掉卡片阴影与边框，极致简洁' },
-  { id: 'editorial', name: '暖纸书卷风', desc: '米白暖纸背景搭配衬线标题，文艺温润质感' },
+  {
+    id: 'sidebar',
+    name: '经典左栏双栏 (推荐)',
+    desc: '与 liuhankai.github.io 一致：左侧固定头像名片栏 + 右侧正文流',
+  },
+  {
+    id: 'single',
+    name: '极简居中单栏',
+    desc: '顶部横向名片 + 居中阅读栏，适合偏简历/轻量化展示',
+  },
 ];
 
 const FONT_OPTIONS: Array<{
   id: FontStyleId;
   label: string;
 }> = [
-  { id: 'outfit', label: 'Outfit + 思源黑体 (推荐)' },
-  { id: 'serif', label: '衬线标题 (Instrument + 思源宋体)' },
-  { id: 'mono', label: '极客等宽标题 (JetBrains Mono)' },
+  { id: 'classic', label: '经典学术 (Trebuchet + 思源黑体)' },
+  { id: 'outfit', label: '现代几何 (Outfit + 思源黑体)' },
+  { id: 'serif', label: '书卷衬线标题 (Georgia + 思源宋体)' },
 ];
 
 const ACCENT_OPTIONS: Array<{
@@ -100,7 +114,7 @@ const ACCENT_OPTIONS: Array<{
   label: string;
   color: string;
 }> = [
-  { id: 'plum', label: '港中深紫 / 南开紫 (推荐)', color: '#7e1a6b' },
+  { id: 'plum', label: '港中深紫 / 南开紫', color: '#7e1a6b' },
   { id: 'navy', label: '经典学术蓝', color: '#224b8d' },
   { id: 'forest', label: '中大森绿', color: '#166534' },
   { id: 'ink', label: '极简墨黑', color: '#27272a' },
@@ -136,49 +150,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
 
   const showToast = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 5000);
-  };
-
-  const updateGhConfig = (patch: Partial<GitHubPublishConfig>) => {
-    const next = { ...ghConfig, ...patch };
-    setGhConfig(next);
-    saveGitHubConfig(next);
-  };
-
-  const handleTestGitHub = async () => {
-    setGhStatus('正在检测连接...');
-    try {
-      const msg = await testGitHubConnection(ghConfig);
-      setGhStatus(msg);
-      showToast(msg);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '连接失败';
-      setGhStatus(msg);
-      showToast(msg);
-    }
-  };
-
-  const handlePublishToGitHub = async () => {
-    if (!ghConfig.token.trim()) {
-      setActiveTab('appearance');
-      showToast('请先在「外观与导出」下方填写你的 GitHub Token');
-      return;
-    }
-    setIsPublishing(true);
-    setGhStatus('正在提交到 GitHub...');
-    try {
-      await publishProfileToGitHub(data, ghConfig);
-      clearSavedProfile();
-      const okMsg = '已成功推送到 GitHub！约 40 秒后主页自动构建生效';
-      setGhStatus(okMsg);
-      showToast(okMsg);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '发布失败';
-      setGhStatus(msg);
-      showToast(msg);
-    } finally {
-      setIsPublishing(false);
-    }
+    setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 4500);
   };
 
   const updateBasics = (patch: Partial<ProfileData['basics']>) => {
@@ -203,6 +175,48 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
       ...data,
       settings: { ...data.settings, ...patch },
     });
+  };
+
+  const updateGhConfig = (patch: Partial<GitHubPublishConfig>) => {
+    const next = { ...ghConfig, ...patch };
+    setGhConfig(next);
+    saveGitHubConfig(next);
+  };
+
+  const handleTestGitHub = async () => {
+    setGhStatus('正在检测连接...');
+    try {
+      const msg = await testGitHubConnection(ghConfig);
+      setGhStatus(msg);
+      showToast(msg);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '连接失败';
+      setGhStatus(msg);
+      showToast(msg);
+    }
+  };
+
+  const handlePublishToGitHub = async () => {
+    if (!ghConfig.token.trim()) {
+      setActiveTab('appearance');
+      showToast('请先在「外观与发布」中填写你的 GitHub Token');
+      return;
+    }
+    setIsPublishing(true);
+    setGhStatus('正在提交到 GitHub...');
+    try {
+      await publishProfileToGitHub(data, ghConfig);
+      clearSavedProfile();
+      const okMsg = '已成功推送到 GitHub！约 40 秒后主页自动构建生效';
+      setGhStatus(okMsg);
+      showToast(okMsg);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '发布失败';
+      setGhStatus(msg);
+      showToast(msg);
+    } finally {
+      setIsPublishing(false);
+    }
   };
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -255,12 +269,12 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
   };
 
   const handleReset = () => {
-    if (!window.confirm('确定恢复为默认示例数据吗？当前未导出的修改将被覆盖。')) {
+    if (!window.confirm('确定恢复为当前已发布版本的数据吗？本地未发布的草稿将被清除。')) {
       return;
     }
     clearSavedProfile();
     onChange(getDefaultProfile());
-    showToast('已恢复默认示例数据');
+    showToast('已恢复为线上已发布版本');
   };
 
   // News CRUD
@@ -269,8 +283,8 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
     const mm = String(now.getMonth() + 1).padStart(2, '0');
     const next: NewsItem = {
       id: createId('news'),
-      date: `${mm}/${now.getFullYear()}`,
-      content: 'One paper accepted to ...',
+      date: `${now.getFullYear()}.${mm}`,
+      content: 'One paper accepted to **Conference 2026**!',
     };
     onChange({ ...data, news: [next, ...data.news] });
   };
@@ -288,9 +302,9 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
       id: createId('edu'),
       school: 'University Name',
       degree: 'M.S. / B.E. in Computer Science',
-      advisor: '',
-      startDate: '2024',
-      endDate: '2027',
+      advisor: 'Advised by [Prof. Name](https://example.com)',
+      startDate: '2024.09',
+      endDate: '2027.06',
       logoUrl: '',
       url: '',
     };
@@ -338,11 +352,11 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
   const addInternship = () => {
     const next: InternshipItem = {
       id: createId('intern'),
-      company: 'Company / Lab Name',
-      role: 'Research / Software Intern',
+      company: 'Company / Research Project',
+      role: 'Research Intern / Project Lead',
       team: '',
-      location: 'Beijing',
-      startDate: '06/2025',
+      location: 'Shenzhen',
+      startDate: '2026.01',
       endDate: 'Present',
       highlights: ['负责核心算法/系统模块研发。'],
       logoUrl: '',
@@ -398,7 +412,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
           </button>
           <span className="save-indicator">
             <span className="save-dot" />
-            <span>本地自动保存</span>
+            <span>草稿已自动保存</span>
           </span>
         </div>
 
@@ -436,6 +450,16 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
         </div>
 
         <div className="studio-topbar-right">
+          <button
+            type="button"
+            className="btn"
+            onClick={() =>
+              updateSettings({ theme: data.settings.theme === 'light' ? 'dark' : 'light' })
+            }
+            title="切换明暗预览"
+          >
+            {data.settings.theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
           <button
             type="button"
             className="btn"
@@ -478,6 +502,13 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
             </button>
             <button
               type="button"
+              className={`editor-tab ${activeTab === 'papers' ? 'active' : ''}`}
+              onClick={() => setActiveTab('papers')}
+            >
+              <BookOpen size={13} /> 论文 <span className="tab-count">{data.papers.length}</span>
+            </button>
+            <button
+              type="button"
               className={`editor-tab ${activeTab === 'education' ? 'active' : ''}`}
               onClick={() => setActiveTab('education')}
             >
@@ -488,14 +519,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
               className={`editor-tab ${activeTab === 'internships' ? 'active' : ''}`}
               onClick={() => setActiveTab('internships')}
             >
-              <Briefcase size={13} /> 实习 <span className="tab-count">{data.internships.length}</span>
-            </button>
-            <button
-              type="button"
-              className={`editor-tab ${activeTab === 'papers' ? 'active' : ''}`}
-              onClick={() => setActiveTab('papers')}
-            >
-              <BookOpen size={13} /> 论文 <span className="tab-count">{data.papers.length}</span>
+              <Briefcase size={13} /> 实习/项目 <span className="tab-count">{data.internships.length}</span>
             </button>
             <button
               type="button"
@@ -509,7 +533,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
               className={`editor-tab ${activeTab === 'appearance' ? 'active' : ''}`}
               onClick={() => setActiveTab('appearance')}
             >
-              <Palette size={13} /> 外观与导出
+              <Palette size={13} /> 外观与发布
             </button>
           </div>
 
@@ -517,7 +541,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
             {/* BASICS */}
             {activeTab === 'basics' && (
               <div>
-                <div className="form-section-title">头像与身份</div>
+                <div className="form-section-title">头像与姓名</div>
                 <div className="avatar-editor-row">
                   <div className="avatar-preview-sm">
                     {data.basics.avatarUrl ? (
@@ -565,7 +589,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
 
                 <div className="form-grid" style={{ marginBottom: 12 }}>
                   <div className="form-field">
-                    <label className="form-label">英文名（主标题显示）</label>
+                    <label className="form-label">英文名</label>
                     <input
                       className="form-input"
                       value={data.basics.englishName}
@@ -573,7 +597,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                     />
                   </div>
                   <div className="form-field">
-                    <label className="form-label">中文名（括号显示）</label>
+                    <label className="form-label">中文名</label>
                     <input
                       className="form-input"
                       value={data.basics.name}
@@ -582,95 +606,115 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                   </div>
                 </div>
 
-                <div className="form-grid" style={{ marginBottom: 12 }}>
-                  <div className="form-field">
-                    <label className="form-label">主身份（如 Ph.D. Student）</label>
-                    <input
-                      className="form-input"
-                      value={data.basics.role}
-                      onChange={(e) => updateBasics({ role: e.target.value })}
-                    />
+                <div className="form-section-title">身份信息（左侧栏逐条对应显示）</div>
+                <div className="card-editor" style={{ padding: 12 }}>
+                  <div className="form-grid" style={{ marginBottom: 10 }}>
+                    <div className="form-field">
+                      <label className="form-label">第一身份（如 M.S. Student）</label>
+                      <input
+                        className="form-input"
+                        value={data.basics.role}
+                        onChange={(e) => updateBasics({ role: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label">对应学校 / 机构</label>
+                      <input
+                        className="form-input"
+                        value={data.basics.affiliation}
+                        onChange={(e) => updateBasics({ affiliation: e.target.value })}
+                      />
+                    </div>
                   </div>
-                  <div className="form-field">
-                    <label className="form-label">主机构 / 学校</label>
+                  <div className="form-field" style={{ marginBottom: 0 }}>
+                    <label className="form-label">机构官网链接（可选）</label>
                     <input
                       className="form-input"
-                      value={data.basics.affiliation}
-                      onChange={(e) => updateBasics({ affiliation: e.target.value })}
+                      placeholder="https://..."
+                      value={data.basics.affiliationUrl ?? ''}
+                      onChange={(e) => updateBasics({ affiliationUrl: e.target.value })}
                     />
                   </div>
                 </div>
 
-                <div className="form-grid" style={{ marginBottom: 12 }}>
-                  <div className="form-field">
-                    <label className="form-label">第二身份（可选，如 Research Intern）</label>
+                <div className="card-editor" style={{ padding: 12 }}>
+                  <div className="form-grid" style={{ marginBottom: 10 }}>
+                    <div className="form-field">
+                      <label className="form-label">第二身份（如 Incoming Ph.D. Student）</label>
+                      <input
+                        className="form-input"
+                        value={data.basics.secondaryRole ?? ''}
+                        onChange={(e) => updateBasics({ secondaryRole: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label">对应学校 / 实验室</label>
+                      <input
+                        className="form-input"
+                        value={data.basics.secondaryAffiliation ?? ''}
+                        onChange={(e) => updateBasics({ secondaryAffiliation: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                  <div className="form-field" style={{ marginBottom: 0 }}>
+                    <label className="form-label">第二机构/实验室链接（可选）</label>
                     <input
                       className="form-input"
-                      value={data.basics.secondaryRole ?? ''}
-                      onChange={(e) => updateBasics({ secondaryRole: e.target.value })}
+                      placeholder="https://..."
+                      value={data.basics.secondaryAffiliationUrl ?? ''}
+                      onChange={(e) => updateBasics({ secondaryAffiliationUrl: e.target.value })}
                     />
                   </div>
-                  <div className="form-field">
-                    <label className="form-label">第二机构（可选）</label>
-                    <input
-                      className="form-input"
-                      value={data.basics.secondaryAffiliation ?? ''}
-                      onChange={(e) => updateBasics({ secondaryAffiliation: e.target.value })}
-                    />
-                  </div>
+                </div>
+
+                <div className="form-section-title">About Me 个人简介（支持一键加粗 / 斜体 / 链接）</div>
+                <div className="form-field">
+                  <label className="form-label">英文简介 (English Bio)</label>
+                  <RichTextarea
+                    rows={5}
+                    value={data.basics.bioEn ?? ''}
+                    onChange={(val) => updateBasics({ bioEn: val })}
+                  />
                 </div>
 
                 <div className="form-field">
-                  <label className="form-label">
-                    状态提示（可选，例如 Seeking Industry Internship）
-                  </label>
+                  <label className="form-label">中文简介 (Chinese Bio)</label>
+                  <RichTextarea
+                    rows={5}
+                    value={data.basics.bio}
+                    onChange={(val) => updateBasics({ bio: val })}
+                  />
+                </div>
+
+                <div className="form-section-title">高亮提示框（Callout Box，留空则自动隐藏）</div>
+                <div className="form-field">
+                  <label className="form-label">提示框标题</label>
                   <input
                     className="form-input"
+                    placeholder="例如：Actively Seeking Industry Internship Opportunities"
                     value={data.basics.status ?? ''}
                     onChange={(e) => updateBasics({ status: e.target.value })}
                   />
                 </div>
-
                 <div className="form-field">
-                  <label className="form-label">
-                    英文简介 (支持 **加粗**、*斜体*、[文字](https://链接))
-                  </label>
-                  <textarea
-                    className="form-textarea"
-                    rows={5}
-                    value={data.basics.bioEn ?? ''}
-                    onChange={(e) => updateBasics({ bioEn: e.target.value })}
+                  <label className="form-label">提示框英文说明</label>
+                  <RichTextarea
+                    rows={2}
+                    value={data.basics.statusDescEn ?? ''}
+                    onChange={(val) => updateBasics({ statusDescEn: val })}
+                  />
+                </div>
+                <div className="form-field">
+                  <label className="form-label">提示框中文说明</label>
+                  <RichTextarea
+                    rows={2}
+                    value={data.basics.statusDesc ?? ''}
+                    onChange={(val) => updateBasics({ statusDesc: val })}
                   />
                 </div>
 
-                <div className="form-field">
-                  <label className="form-label">
-                    中文简介 (支持 **加粗**、*斜体*、[文字](https://链接))
-                  </label>
-                  <textarea
-                    className="form-textarea"
-                    rows={5}
-                    value={data.basics.bio}
-                    onChange={(e) => updateBasics({ bio: e.target.value })}
-                  />
-                </div>
-
+                <div className="form-section-title">联系与学术主页链接</div>
                 <div className="form-grid" style={{ marginBottom: 12 }}>
-                  <div className="form-field">
-                    <label className="form-label">研究方向（逗号分隔）</label>
-                    <input
-                      className="form-input"
-                      value={data.basics.interests.join(', ')}
-                      onChange={(e) =>
-                        updateBasics({
-                          interests: e.target.value
-                            .split(/[,，]/)
-                            .map((s) => s.trim())
-                            .filter(Boolean),
-                        })
-                      }
-                    />
-                  </div>
                   <div className="form-field">
                     <label className="form-label">所在城市</label>
                     <input
@@ -679,28 +723,8 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                       onChange={(e) => updateBasics({ location: e.target.value })}
                     />
                   </div>
-                </div>
-
-                <div className="form-field">
-                  <label className="form-label">论文作者高亮姓名（自动酒红色加粗，逗号分隔）</label>
-                  <input
-                    className="form-input"
-                    value={data.basics.highlightAuthorNames.join(', ')}
-                    onChange={(e) =>
-                      updateBasics({
-                        highlightAuthorNames: e.target.value
-                          .split(/[,，]/)
-                          .map((s) => s.trim())
-                          .filter(Boolean),
-                      })
-                    }
-                  />
-                </div>
-
-                <div className="form-section-title">社交与学术链接</div>
-                <div className="form-grid" style={{ marginBottom: 12 }}>
                   <div className="form-field">
-                    <label className="form-label">Email</label>
+                    <label className="form-label">Email（原样展示 @）</label>
                     <input
                       className="form-input"
                       value={data.basics.links.email ?? ''}
@@ -756,6 +780,22 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                     />
                   </div>
                 </div>
+
+                <div className="form-field">
+                  <label className="form-label">论文作者自动加粗姓名（逗号分隔）</label>
+                  <input
+                    className="form-input"
+                    value={data.basics.highlightAuthorNames.join(', ')}
+                    onChange={(e) =>
+                      updateBasics({
+                        highlightAuthorNames: e.target.value
+                          .split(/[,，]/)
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      })
+                    }
+                  />
+                </div>
               </div>
             )}
 
@@ -763,321 +803,68 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
             {activeTab === 'news' && (
               <div>
                 <div className="form-section-title">
-                  <span>最新动态 ({data.news.length})</span>
+                  <span>最新动态 News ({data.news.length})</span>
                   <button type="button" className="btn sm primary" onClick={addNews}>
                     <Plus size={13} /> 添加动态
                   </button>
                 </div>
                 {data.news.map((item, idx) => (
                   <div key={item.id} className="card-editor" style={{ padding: 12 }}>
-                    <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: 8,
+                        marginBottom: 8,
+                      }}
+                    >
                       <input
                         className="form-input"
-                        style={{ width: 96, flexShrink: 0 }}
-                        placeholder="02/2026"
+                        style={{ width: 120 }}
+                        placeholder="2026.05"
                         value={item.date}
                         onChange={(e) => updateNews(item.id, { date: e.target.value })}
                       />
-                      <input
-                        className="form-input"
-                        value={item.content}
-                        onChange={(e) => updateNews(item.id, { content: e.target.value })}
-                      />
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        disabled={idx === 0}
-                        onClick={() => onChange({ ...data, news: moveItem(data.news, idx, -1) })}
-                      >
-                        <ArrowUp size={13} />
-                      </button>
-                      <button
-                        type="button"
-                        className="icon-btn"
-                        onClick={() =>
-                          onChange({ ...data, news: data.news.filter((n) => n.id !== item.id) })
-                        }
-                      >
-                        <Trash2 size={13} />
-                      </button>
+                      <div className="card-editor-actions">
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          title="上移"
+                          disabled={idx === 0}
+                          onClick={() => onChange({ ...data, news: moveItem(data.news, idx, -1) })}
+                        >
+                          <ArrowUp size={13} />
+                        </button>
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          title="下移"
+                          disabled={idx === data.news.length - 1}
+                          onClick={() => onChange({ ...data, news: moveItem(data.news, idx, 1) })}
+                        >
+                          <ArrowDown size={13} />
+                        </button>
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          title="删除"
+                          onClick={() =>
+                            onChange({ ...data, news: data.news.filter((n) => n.id !== item.id) })
+                          }
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
                     </div>
+                    <RichTextarea
+                      rows={2}
+                      value={item.content}
+                      onChange={(val) => updateNews(item.id, { content: val })}
+                      placeholder="输入动态内容，支持加粗、斜体与超链接..."
+                    />
                   </div>
                 ))}
-              </div>
-            )}
-
-            {/* EDUCATION */}
-            {activeTab === 'education' && (
-              <div>
-                <div className="form-section-title">
-                  <span>教育背景 ({data.education.length})</span>
-                  <button type="button" className="btn sm primary" onClick={addEducation}>
-                    <Plus size={13} /> 添加学历
-                  </button>
-                </div>
-                {data.education.map((edu, idx) => {
-                  const isOpen = expandedEduId === edu.id;
-                  return (
-                    <div key={edu.id} className="card-editor">
-                      <div
-                        className="card-editor-head"
-                        onClick={() => setExpandedEduId(isOpen ? null : edu.id)}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                          {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-                          <div style={{ minWidth: 0 }}>
-                            <div className="card-editor-title">{edu.school}</div>
-                            <div className="card-editor-sub">
-                              {edu.startDate} – {edu.endDate} · {edu.degree}
-                            </div>
-                          </div>
-                        </div>
-                        <div className="card-editor-actions" onClick={(e) => e.stopPropagation()}>
-                          <button
-                            type="button"
-                            className="icon-btn"
-                            disabled={idx === 0}
-                            onClick={() =>
-                              onChange({ ...data, education: moveItem(data.education, idx, -1) })
-                            }
-                          >
-                            <ArrowUp size={13} />
-                          </button>
-                          <button
-                            type="button"
-                            className="icon-btn"
-                            onClick={() =>
-                              onChange({
-                                ...data,
-                                education: data.education.filter((e) => e.id !== edu.id),
-                              })
-                            }
-                          >
-                            <Trash2 size={13} />
-                          </button>
-                        </div>
-                      </div>
-                      {isOpen && (
-                        <div className="card-editor-body">
-                          <div className="form-grid">
-                            <div className="form-field">
-                              <label className="form-label">学校名称</label>
-                              <input
-                                className="form-input"
-                                value={edu.school}
-                                onChange={(e) => updateEducation(edu.id, { school: e.target.value })}
-                              />
-                            </div>
-                            <div className="form-field">
-                              <label className="form-label">校徽图片 URL（可选）</label>
-                              <input
-                                className="form-input"
-                                placeholder="https://..."
-                                value={edu.logoUrl ?? ''}
-                                onChange={(e) => updateEducation(edu.id, { logoUrl: e.target.value })}
-                              />
-                            </div>
-                          </div>
-                          <div className="form-field" style={{ marginBottom: 0 }}>
-                            <label className="form-label">学位与专业</label>
-                            <input
-                              className="form-input"
-                              value={edu.degree}
-                              onChange={(e) => updateEducation(edu.id, { degree: e.target.value })}
-                            />
-                          </div>
-                          <div className="form-field" style={{ marginBottom: 0 }}>
-                            <label className="form-label">导师 / GPA 备注（可选）</label>
-                            <input
-                              className="form-input"
-                              value={edu.advisor ?? ''}
-                              onChange={(e) => updateEducation(edu.id, { advisor: e.target.value })}
-                            />
-                          </div>
-                          <div className="form-grid">
-                            <div className="form-field">
-                              <label className="form-label">开始年份</label>
-                              <input
-                                className="form-input"
-                                value={edu.startDate}
-                                onChange={(e) =>
-                                  updateEducation(edu.id, { startDate: e.target.value })
-                                }
-                              />
-                            </div>
-                            <div className="form-field">
-                              <label className="form-label">结束年份</label>
-                              <input
-                                className="form-input"
-                                value={edu.endDate}
-                                onChange={(e) =>
-                                  updateEducation(edu.id, { endDate: e.target.value })
-                                }
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* INTERNSHIPS */}
-            {activeTab === 'internships' && (
-              <div>
-                <div className="form-section-title">
-                  <span>实习经历 ({data.internships.length})</span>
-                  <button type="button" className="btn sm primary" onClick={addInternship}>
-                    <Plus size={13} /> 添加实习
-                  </button>
-                </div>
-                {data.internships.map((item, idx) => {
-                  const isOpen = expandedInternId === item.id;
-                  return (
-                    <div key={item.id} className="card-editor">
-                      <div
-                        className="card-editor-head"
-                        onClick={() => setExpandedInternId(isOpen ? null : item.id)}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                          {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-                          <div style={{ minWidth: 0 }}>
-                            <div className="card-editor-title">{item.company}</div>
-                            <div className="card-editor-sub">
-                              {item.startDate} – {item.endDate} · {item.role}
-                            </div>
-                          </div>
-                        </div>
-                        <div className="card-editor-actions" onClick={(e) => e.stopPropagation()}>
-                          <button
-                            type="button"
-                            className="icon-btn"
-                            disabled={idx === 0}
-                            onClick={() =>
-                              onChange({
-                                ...data,
-                                internships: moveItem(data.internships, idx, -1),
-                              })
-                            }
-                          >
-                            <ArrowUp size={13} />
-                          </button>
-                          <button
-                            type="button"
-                            className="icon-btn"
-                            disabled={idx === data.internships.length - 1}
-                            onClick={() =>
-                              onChange({
-                                ...data,
-                                internships: moveItem(data.internships, idx, 1),
-                              })
-                            }
-                          >
-                            <ArrowDown size={13} />
-                          </button>
-                          <button
-                            type="button"
-                            className="icon-btn"
-                            onClick={() =>
-                              onChange({
-                                ...data,
-                                internships: data.internships.filter((i) => i.id !== item.id),
-                              })
-                            }
-                          >
-                            <Trash2 size={13} />
-                          </button>
-                        </div>
-                      </div>
-                      {isOpen && (
-                        <div className="card-editor-body">
-                          <div className="form-grid">
-                            <div className="form-field">
-                              <label className="form-label">公司 / 实验室</label>
-                              <input
-                                className="form-input"
-                                value={item.company}
-                                onChange={(e) =>
-                                  updateInternship(item.id, { company: e.target.value })
-                                }
-                              />
-                            </div>
-                            <div className="form-field">
-                              <label className="form-label">Logo URL（可选）</label>
-                              <input
-                                className="form-input"
-                                placeholder="https://..."
-                                value={item.logoUrl ?? ''}
-                                onChange={(e) =>
-                                  updateInternship(item.id, { logoUrl: e.target.value })
-                                }
-                              />
-                            </div>
-                          </div>
-                          <div className="form-grid">
-                            <div className="form-field">
-                              <label className="form-label">岗位名称</label>
-                              <input
-                                className="form-input"
-                                value={item.role}
-                                onChange={(e) =>
-                                  updateInternship(item.id, { role: e.target.value })
-                                }
-                              />
-                            </div>
-                            <div className="form-field">
-                              <label className="form-label">团队（可选）</label>
-                              <input
-                                className="form-input"
-                                value={item.team ?? ''}
-                                onChange={(e) =>
-                                  updateInternship(item.id, { team: e.target.value })
-                                }
-                              />
-                            </div>
-                          </div>
-                          <div className="form-grid">
-                            <div className="form-field">
-                              <label className="form-label">开始时间</label>
-                              <input
-                                className="form-input"
-                                value={item.startDate}
-                                onChange={(e) =>
-                                  updateInternship(item.id, { startDate: e.target.value })
-                                }
-                              />
-                            </div>
-                            <div className="form-field">
-                              <label className="form-label">结束时间</label>
-                              <input
-                                className="form-input"
-                                value={item.endDate}
-                                onChange={(e) =>
-                                  updateInternship(item.id, { endDate: e.target.value })
-                                }
-                              />
-                            </div>
-                          </div>
-                          <div className="form-field" style={{ marginBottom: 0 }}>
-                            <label className="form-label">工作亮点（每行一条，留空则紧凑展示）</label>
-                            <textarea
-                              className="form-textarea"
-                              rows={3}
-                              value={item.highlights.join('\n')}
-                              onChange={(e) =>
-                                updateInternship(item.id, {
-                                  highlights: e.target.value.split('\n'),
-                                })
-                              }
-                            />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
               </div>
             )}
 
@@ -1105,6 +892,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                             <div className="card-editor-sub">
                               {paper.venue}
                               {paper.highlight ? ` · ${paper.highlight}` : ''}
+                              {paper.imageUrl ? ' · 有配图' : ''}
                             </div>
                           </div>
                         </div>
@@ -1112,6 +900,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                           <button
                             type="button"
                             className="icon-btn"
+                            title="上移"
                             disabled={idx === 0}
                             onClick={() =>
                               onChange({ ...data, papers: moveItem(data.papers, idx, -1) })
@@ -1122,6 +911,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                           <button
                             type="button"
                             className="icon-btn"
+                            title="下移"
                             disabled={idx === data.papers.length - 1}
                             onClick={() =>
                               onChange({ ...data, papers: moveItem(data.papers, idx, 1) })
@@ -1132,6 +922,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                           <button
                             type="button"
                             className="icon-btn"
+                            title="删除"
                             onClick={() =>
                               onChange({
                                 ...data,
@@ -1155,21 +946,39 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                           </div>
                           <div className="form-grid">
                             <div className="form-field">
-                              <label className="form-label">简称（用于顶部 Core Papers 索引）</label>
+                              <label className="form-label">会议 / 期刊（徽章文字）</label>
                               <input
                                 className="form-input"
-                                value={paper.shortName ?? ''}
-                                onChange={(e) =>
-                                  updatePaper(paper.id, { shortName: e.target.value })
-                                }
+                                value={paper.venue}
+                                onChange={(e) => updatePaper(paper.id, { venue: e.target.value })}
                               />
                             </div>
                             <div className="form-field">
-                              <label className="form-label">右侧斜体关键词（如 Multimodal RSI）</label>
+                              <label className="form-label">亮点标签（First Author / Oral）</label>
+                              <input
+                                className="form-input"
+                                value={paper.highlight ?? ''}
+                                onChange={(e) =>
+                                  updatePaper(paper.id, { highlight: e.target.value })
+                                }
+                              />
+                            </div>
+                          </div>
+                          <div className="form-grid">
+                            <div className="form-field">
+                              <label className="form-label">研究主题关键词（斜体展示）</label>
                               <input
                                 className="form-input"
                                 value={paper.keyword ?? ''}
                                 onChange={(e) => updatePaper(paper.id, { keyword: e.target.value })}
+                              />
+                            </div>
+                            <div className="form-field">
+                              <label className="form-label">发表年份</label>
+                              <input
+                                className="form-input"
+                                value={paper.year}
+                                onChange={(e) => updatePaper(paper.id, { year: e.target.value })}
                               />
                             </div>
                           </div>
@@ -1181,28 +990,8 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                               onChange={(e) => updatePaper(paper.id, { authors: e.target.value })}
                             />
                           </div>
-                          <div className="form-grid">
-                            <div className="form-field">
-                              <label className="form-label">会议 / 期刊</label>
-                              <input
-                                className="form-input"
-                                value={paper.venue}
-                                onChange={(e) => updatePaper(paper.id, { venue: e.target.value })}
-                              />
-                            </div>
-                            <div className="form-field">
-                              <label className="form-label">亮点标签（Oral / Spotlight）</label>
-                              <input
-                                className="form-input"
-                                value={paper.highlight ?? ''}
-                                onChange={(e) =>
-                                  updatePaper(paper.id, { highlight: e.target.value })
-                                }
-                              />
-                            </div>
-                          </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
-                            <label className="form-label">论文配图 / Teaser 图（支持本地上传或图片 URL）</label>
+                            <label className="form-label">论文配图 / Teaser 图（本地上传或 URL）</label>
                             <div style={{ display: 'flex', gap: 6, marginBottom: 6, alignItems: 'center' }}>
                               <label className="btn sm" style={{ cursor: 'pointer' }}>
                                 <Upload size={12} /> 上传本地配图
@@ -1247,12 +1036,11 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                             )}
                           </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
-                            <label className="form-label">TL;DR 一句话总结</label>
-                            <textarea
-                              className="form-textarea"
+                            <label className="form-label">一句话亮点介绍（支持加粗/斜体/链接）</label>
+                            <RichTextarea
                               rows={2}
                               value={paper.tldr ?? ''}
-                              onChange={(e) => updatePaper(paper.id, { tldr: e.target.value })}
+                              onChange={(val) => updatePaper(paper.id, { tldr: val })}
                             />
                           </div>
                           <label className="checkbox-row">
@@ -1263,7 +1051,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                                 updatePaper(paper.id, { selected: e.target.checked })
                               }
                             />
-                            <span>标记为代表作 (Selected)</span>
+                            <span>标记为精选论文 (Selected)</span>
                           </label>
                           <div className="form-grid">
                             <div className="form-field">
@@ -1279,7 +1067,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                               />
                             </div>
                             <div className="form-field">
-                              <label className="form-label">GitHub 链接</label>
+                              <label className="form-label">GitHub 代码链接</label>
                               <input
                                 className="form-input"
                                 value={paper.links.code ?? ''}
@@ -1303,18 +1091,6 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                               />
                             </div>
                             <div className="form-field">
-                              <label className="form-label">Project Page 链接</label>
-                              <input
-                                className="form-input"
-                                value={paper.links.project ?? ''}
-                                onChange={(e) =>
-                                  updatePaper(paper.id, {
-                                    links: { ...paper.links, project: e.target.value },
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="form-field">
                               <label className="form-label">arXiv 链接</label>
                               <input
                                 className="form-input"
@@ -1322,6 +1098,18 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                                 onChange={(e) =>
                                   updatePaper(paper.id, {
                                     links: { ...paper.links, arxiv: e.target.value },
+                                  })
+                                }
+                              />
+                            </div>
+                            <div className="form-field">
+                              <label className="form-label">Project 主页链接</label>
+                              <input
+                                className="form-input"
+                                value={paper.links.project ?? ''}
+                                onChange={(e) =>
+                                  updatePaper(paper.id, {
+                                    links: { ...paper.links, project: e.target.value },
                                   })
                                 }
                               />
@@ -1334,6 +1122,294 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                               rows={3}
                               value={paper.bibtex ?? ''}
                               onChange={(e) => updatePaper(paper.id, { bibtex: e.target.value })}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* EDUCATION */}
+            {activeTab === 'education' && (
+              <div>
+                <div className="form-section-title">
+                  <span>教育背景 ({data.education.length})</span>
+                  <button type="button" className="btn sm primary" onClick={addEducation}>
+                    <Plus size={13} /> 添加学历
+                  </button>
+                </div>
+                {data.education.map((edu, idx) => {
+                  const isOpen = expandedEduId === edu.id;
+                  return (
+                    <div key={edu.id} className="card-editor">
+                      <div
+                        className="card-editor-head"
+                        onClick={() => setExpandedEduId(isOpen ? null : edu.id)}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                          {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                          <div style={{ minWidth: 0 }}>
+                            <div className="card-editor-title">{edu.school}</div>
+                            <div className="card-editor-sub">
+                              {edu.startDate} – {edu.endDate} · {edu.degree}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="card-editor-actions" onClick={(e) => e.stopPropagation()}>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            title="上移"
+                            disabled={idx === 0}
+                            onClick={() =>
+                              onChange({ ...data, education: moveItem(data.education, idx, -1) })
+                            }
+                          >
+                            <ArrowUp size={13} />
+                          </button>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            title="下移"
+                            disabled={idx === data.education.length - 1}
+                            onClick={() =>
+                              onChange({ ...data, education: moveItem(data.education, idx, 1) })
+                            }
+                          >
+                            <ArrowDown size={13} />
+                          </button>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            title="删除"
+                            onClick={() =>
+                              onChange({
+                                ...data,
+                                education: data.education.filter((e) => e.id !== edu.id),
+                              })
+                            }
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      </div>
+                      {isOpen && (
+                        <div className="card-editor-body">
+                          <div className="form-grid">
+                            <div className="form-field">
+                              <label className="form-label">学校名称</label>
+                              <input
+                                className="form-input"
+                                value={edu.school}
+                                onChange={(e) => updateEducation(edu.id, { school: e.target.value })}
+                              />
+                            </div>
+                            <div className="form-field">
+                              <label className="form-label">学校官网链接（可选）</label>
+                              <input
+                                className="form-input"
+                                placeholder="https://..."
+                                value={edu.url ?? ''}
+                                onChange={(e) => updateEducation(edu.id, { url: e.target.value })}
+                              />
+                            </div>
+                          </div>
+                          <div className="form-field" style={{ marginBottom: 0 }}>
+                            <label className="form-label">学位与学院</label>
+                            <input
+                              className="form-input"
+                              value={edu.degree}
+                              onChange={(e) => updateEducation(edu.id, { degree: e.target.value })}
+                            />
+                          </div>
+                          <div className="form-field" style={{ marginBottom: 0 }}>
+                            <label className="form-label">导师 / GPA 备注（支持加粗和导师链接）</label>
+                            <RichTextarea
+                              rows={2}
+                              value={edu.advisor ?? ''}
+                              onChange={(val) => updateEducation(edu.id, { advisor: val })}
+                            />
+                          </div>
+                          <div className="form-grid">
+                            <div className="form-field">
+                              <label className="form-label">开始时间</label>
+                              <input
+                                className="form-input"
+                                value={edu.startDate}
+                                onChange={(e) =>
+                                  updateEducation(edu.id, { startDate: e.target.value })
+                                }
+                              />
+                            </div>
+                            <div className="form-field">
+                              <label className="form-label">结束时间</label>
+                              <input
+                                className="form-input"
+                                value={edu.endDate}
+                                onChange={(e) =>
+                                  updateEducation(edu.id, { endDate: e.target.value })
+                                }
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* INTERNSHIPS / PROJECTS */}
+            {activeTab === 'internships' && (
+              <div>
+                <div className="form-section-title">
+                  <span>实习与研究项目 ({data.internships.length})</span>
+                  <button type="button" className="btn sm primary" onClick={addInternship}>
+                    <Plus size={13} /> 添加条目
+                  </button>
+                </div>
+                {data.internships.map((item, idx) => {
+                  const isOpen = expandedInternId === item.id;
+                  return (
+                    <div key={item.id} className="card-editor">
+                      <div
+                        className="card-editor-head"
+                        onClick={() => setExpandedInternId(isOpen ? null : item.id)}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                          {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                          <div style={{ minWidth: 0 }}>
+                            <div className="card-editor-title">{item.company}</div>
+                            <div className="card-editor-sub">
+                              {item.startDate} – {item.endDate} · {item.role}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="card-editor-actions" onClick={(e) => e.stopPropagation()}>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            title="上移"
+                            disabled={idx === 0}
+                            onClick={() =>
+                              onChange({
+                                ...data,
+                                internships: moveItem(data.internships, idx, -1),
+                              })
+                            }
+                          >
+                            <ArrowUp size={13} />
+                          </button>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            title="下移"
+                            disabled={idx === data.internships.length - 1}
+                            onClick={() =>
+                              onChange({
+                                ...data,
+                                internships: moveItem(data.internships, idx, 1),
+                              })
+                            }
+                          >
+                            <ArrowDown size={13} />
+                          </button>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            title="删除"
+                            onClick={() =>
+                              onChange({
+                                ...data,
+                                internships: data.internships.filter((i) => i.id !== item.id),
+                              })
+                            }
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      </div>
+                      {isOpen && (
+                        <div className="card-editor-body">
+                          <div className="form-grid">
+                            <div className="form-field">
+                              <label className="form-label">公司 / 项目名称</label>
+                              <input
+                                className="form-input"
+                                value={item.company}
+                                onChange={(e) =>
+                                  updateInternship(item.id, { company: e.target.value })
+                                }
+                              />
+                            </div>
+                            <div className="form-field">
+                              <label className="form-label">主页 / 代码链接（可选）</label>
+                              <input
+                                className="form-input"
+                                placeholder="https://..."
+                                value={item.url ?? ''}
+                                onChange={(e) =>
+                                  updateInternship(item.id, { url: e.target.value })
+                                }
+                              />
+                            </div>
+                          </div>
+                          <div className="form-grid">
+                            <div className="form-field">
+                              <label className="form-label">岗位 / 角色</label>
+                              <input
+                                className="form-input"
+                                value={item.role}
+                                onChange={(e) =>
+                                  updateInternship(item.id, { role: e.target.value })
+                                }
+                              />
+                            </div>
+                            <div className="form-field">
+                              <label className="form-label">所属团队 / 方向（可选）</label>
+                              <input
+                                className="form-input"
+                                value={item.team ?? ''}
+                                onChange={(e) =>
+                                  updateInternship(item.id, { team: e.target.value })
+                                }
+                              />
+                            </div>
+                          </div>
+                          <div className="form-grid">
+                            <div className="form-field">
+                              <label className="form-label">开始时间</label>
+                              <input
+                                className="form-input"
+                                value={item.startDate}
+                                onChange={(e) =>
+                                  updateInternship(item.id, { startDate: e.target.value })
+                                }
+                              />
+                            </div>
+                            <div className="form-field">
+                              <label className="form-label">结束时间</label>
+                              <input
+                                className="form-input"
+                                value={item.endDate}
+                                onChange={(e) =>
+                                  updateInternship(item.id, { endDate: e.target.value })
+                                }
+                              />
+                            </div>
+                          </div>
+                          <div className="form-field" style={{ marginBottom: 0 }}>
+                            <label className="form-label">工作要点（每行一条，支持加粗/斜体/链接）</label>
+                            <RichTextarea
+                              rows={4}
+                              value={item.highlights.join('\n')}
+                              onChange={(val) =>
+                                updateInternship(item.id, { highlights: val.split('\n') })
+                              }
                             />
                           </div>
                         </div>
@@ -1374,6 +1450,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                           <button
                             type="button"
                             className="icon-btn"
+                            title="上移"
                             disabled={idx === 0}
                             onClick={() =>
                               onChange({ ...data, honors: moveItem(data.honors, idx, -1) })
@@ -1384,6 +1461,18 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                           <button
                             type="button"
                             className="icon-btn"
+                            title="下移"
+                            disabled={idx === data.honors.length - 1}
+                            onClick={() =>
+                              onChange({ ...data, honors: moveItem(data.honors, idx, 1) })
+                            }
+                          >
+                            <ArrowDown size={13} />
+                          </button>
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            title="删除"
                             onClick={() =>
                               onChange({
                                 ...data,
@@ -1423,33 +1512,12 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                               />
                             </div>
                           </div>
-                          <div className="form-grid">
-                            <div className="form-field">
-                              <label className="form-label">级别（可选）</label>
-                              <input
-                                className="form-input"
-                                value={honor.level ?? ''}
-                                onChange={(e) => updateHonor(honor.id, { level: e.target.value })}
-                              />
-                            </div>
-                            <div className="form-field">
-                              <label className="form-label">Logo URL（可选）</label>
-                              <input
-                                className="form-input"
-                                placeholder="https://..."
-                                value={honor.logoUrl ?? ''}
-                                onChange={(e) => updateHonor(honor.id, { logoUrl: e.target.value })}
-                              />
-                            </div>
-                          </div>
                           <div className="form-field" style={{ marginBottom: 0 }}>
-                            <label className="form-label">补充说明（可选）</label>
-                            <input
-                              className="form-input"
+                            <label className="form-label">补充说明（可选，支持加粗/链接）</label>
+                            <RichTextarea
+                              rows={2}
                               value={honor.description ?? ''}
-                              onChange={(e) =>
-                                updateHonor(honor.id, { description: e.target.value })
-                              }
+                              onChange={(val) => updateHonor(honor.id, { description: val })}
                             />
                           </div>
                         </div>
@@ -1460,16 +1528,16 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
               </div>
             )}
 
-            {/* APPEARANCE */}
+            {/* APPEARANCE & PUBLISH */}
             {activeTab === 'appearance' && (
               <div>
-                <div className="form-section-title">页面版式</div>
+                <div className="form-section-title">页面布局</div>
                 <div className="template-card-grid">
                   {TEMPLATE_OPTIONS.map((tpl) => (
                     <button
                       key={tpl.id}
                       type="button"
-                      className={`template-choice-card ${(data.settings.template || 'classic') === tpl.id ? 'active' : ''}`}
+                      className={`template-choice-card ${(data.settings.template || 'sidebar') === tpl.id ? 'active' : ''}`}
                       onClick={() => updateSettings({ template: tpl.id })}
                     >
                       <div className="template-choice-name">{tpl.name}</div>
@@ -1478,29 +1546,29 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                   ))}
                 </div>
 
-                <div className="form-section-title">主题、配色与字体</div>
+                <div className="form-section-title">配色、字体与展示选项</div>
                 <div className="form-field">
-                  <label className="form-label">明暗模式</label>
+                  <label className="form-label">明暗主题</label>
                   <div className="swatch-row">
                     <button
                       type="button"
                       className={`swatch-btn ${data.settings.theme === 'light' ? 'active' : ''}`}
                       onClick={() => updateSettings({ theme: 'light' })}
                     >
-                      清爽浅色 (Light)
+                      纯白浅色 (Light)
                     </button>
                     <button
                       type="button"
                       className={`swatch-btn ${data.settings.theme === 'dark' ? 'active' : ''}`}
                       onClick={() => updateSettings({ theme: 'dark' })}
                     >
-                      深色模式 (Dark)
+                      暗夜深色 (Dark)
                     </button>
                   </div>
                 </div>
 
                 <div className="form-field">
-                  <label className="form-label">主强调色</label>
+                  <label className="form-label">主题强调色</label>
                   <div className="swatch-row">
                     {ACCENT_OPTIONS.map((opt) => (
                       <button
@@ -1517,7 +1585,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                 </div>
 
                 <div className="form-field">
-                  <label className="form-label">字体</label>
+                  <label className="form-label">字体风格</label>
                   <div className="swatch-row">
                     {FONT_OPTIONS.map((f) => (
                       <button
@@ -1532,7 +1600,27 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                   </div>
                 </div>
 
-                <div className="form-section-title">模块开关与排序</div>
+                <div className="form-field">
+                  <label className="form-label">论文列表默认展示</label>
+                  <div className="swatch-row">
+                    <button
+                      type="button"
+                      className={`swatch-btn ${(data.settings.defaultPaperFilter ?? 'all') === 'all' ? 'active' : ''}`}
+                      onClick={() => updateSettings({ defaultPaperFilter: 'all' })}
+                    >
+                      默认展示全部论文
+                    </button>
+                    <button
+                      type="button"
+                      className={`swatch-btn ${data.settings.defaultPaperFilter === 'selected' ? 'active' : ''}`}
+                      onClick={() => updateSettings({ defaultPaperFilter: 'selected' })}
+                    >
+                      默认仅展示精选 (Selected)
+                    </button>
+                  </div>
+                </div>
+
+                <div className="form-section-title">模块开关与上下排序</div>
                 {data.settings.sectionOrder.map((secKey, idx) => (
                   <div
                     key={secKey}
@@ -1563,6 +1651,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                       <button
                         type="button"
                         className="icon-btn"
+                        title="上移"
                         disabled={idx === 0}
                         onClick={() =>
                           updateSettings({
@@ -1575,6 +1664,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                       <button
                         type="button"
                         className="icon-btn"
+                        title="下移"
                         disabled={idx === data.settings.sectionOrder.length - 1}
                         onClick={() =>
                           updateSettings({
@@ -1590,9 +1680,9 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
 
                 <div className="form-section-title">在线一键发布到 GitHub Pages</div>
                 <div className="export-card">
-                  <h4>仅本人可用（Token 仅保存在你当前浏览器）</h4>
+                  <h4>仅本人可用（Token 仅存在你当前浏览器）</h4>
                   <p>
-                    填一次 GitHub Personal Access Token（需 <code>Contents: Read and write</code> 权限），之后每次改完点「发布到 GitHub」即可自动触发构建并更新线上主页。访客没有你的 Token，绝对无法修改你的网站。
+                    填入具备 <code>repo</code> 或 <code>Contents: Read and write</code> 权限的 GitHub Token，点击「发布到 GitHub」即可自动触发部署更新线上主页。
                   </p>
                   <div className="form-grid" style={{ marginBottom: 10 }}>
                     <div className="form-field">
@@ -1623,11 +1713,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                     />
                   </div>
                   <div className="export-actions">
-                    <button
-                      type="button"
-                      className="btn"
-                      onClick={handleTestGitHub}
-                    >
+                    <button type="button" className="btn" onClick={handleTestGitHub}>
                       测试 Token 连接
                     </button>
                     <button
@@ -1640,7 +1726,14 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                     </button>
                   </div>
                   {ghStatus && (
-                    <p style={{ marginTop: 10, marginBottom: 0, fontSize: 12, color: 'var(--home-accent)' }}>
+                    <p
+                      style={{
+                        marginTop: 10,
+                        marginBottom: 0,
+                        fontSize: 12,
+                        color: 'var(--acad-accent)',
+                      }}
+                    >
                       {ghStatus}
                     </p>
                   )}
@@ -1649,7 +1742,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                 <div className="form-section-title">备份与离线导出</div>
                 <div className="export-card">
                   <h4>导出单文件网页或 JSON 配置</h4>
-                  <p>也可导出单文件 index.html 或 profile.json 做本地备份。</p>
+                  <p>可随时导出备份，或将未发布的本地草稿恢复为线上已发布版本。</p>
                   <div className="export-actions">
                     <button
                       type="button"
@@ -1686,7 +1779,7 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                       onChange={handleImportJson}
                     />
                     <button type="button" className="btn danger" onClick={handleReset}>
-                      <RotateCcw size={14} /> 恢复示例
+                      <RotateCcw size={14} /> 恢复线上版本
                     </button>
                   </div>
                 </div>

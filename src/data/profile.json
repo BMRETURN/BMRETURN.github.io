@@ -34,7 +34,9 @@
       "linkedin": "",
       "twitter": "",
       "cv": ""
-    }
+    },
+    "statusDesc": "目前正在积极寻找**多模态大模型、视频理解、语音智能或 Agent 方向**的工业界研究实习机会，欢迎通过 [xingwb@mail2.sysu.edu.cn](mailto:xingwb@mail2.sysu.edu.cn) 与我联系！",
+    "statusDescEn": "I am actively seeking industry research internship opportunities in **Multimodal LLMs, Video Understanding, Speech Intelligence, and AI Agents**. Feel free to reach out via [xingwb@mail2.sysu.edu.cn](mailto:xingwb@mail2.sysu.edu.cn)!"
   },
   "news": [
     {
@@ -337,10 +339,10 @@
     }
   ],
   "settings": {
-    "template": "classic",
+    "template": "sidebar",
     "theme": "light",
     "accent": "plum",
-    "fontStyle": "outfit",
+    "fontStyle": "classic",
     "sectionOrder": [
       "news",
       "papers",
@@ -352,6 +354,7 @@
       "experience": true,
       "papers": true,
       "honors": true
-    }
+    },
+    "defaultPaperFilter": "all"
   }
 }

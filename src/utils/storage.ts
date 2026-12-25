@@ -7,69 +7,77 @@ import { FontStyleId, ProfileData, SectionKey, SiteSettings, TemplateId } from '
 
 const STORAGE_KEY = 'minimal_homepage_profile_v3';
 
-const VALID_TEMPLATES: TemplateId[] = ['classic', 'bento', 'readcv', 'sidebar', 'editorial'];
-const VALID_FONTS: FontStyleId[] = ['outfit', 'serif', 'mono'];
+const VALID_TEMPLATES: TemplateId[] = ['sidebar', 'single'];
+const VALID_FONTS: FontStyleId[] = ['classic', 'outfit', 'serif'];
 const VALID_ACCENTS: SiteSettings['accent'][] = ['plum', 'navy', 'forest', 'ink'];
 const VALID_SECTIONS: SectionKey[] = ['news', 'experience', 'papers', 'honors'];
 
+function normalizeProfile(parsed: Partial<ProfileData>): ProfileData {
+  const fallback = JSON.parse(JSON.stringify(defaultProfile)) as ProfileData;
+
+  const rawTpl = parsed.settings?.template as string | undefined;
+  const template: TemplateId = VALID_TEMPLATES.includes(rawTpl as TemplateId)
+    ? (rawTpl as TemplateId)
+    : 'sidebar';
+
+  const rawFont = parsed.settings?.fontStyle as string | undefined;
+  const fontStyle: FontStyleId = VALID_FONTS.includes(rawFont as FontStyleId)
+    ? (rawFont as FontStyleId)
+    : 'classic';
+
+  const rawAccent = parsed.settings?.accent as string | undefined;
+  const accent: SiteSettings['accent'] = VALID_ACCENTS.includes(
+    rawAccent as SiteSettings['accent']
+  )
+    ? (rawAccent as SiteSettings['accent'])
+    : 'plum';
+
+  const sectionOrder =
+    Array.isArray(parsed.settings?.sectionOrder) &&
+    parsed.settings!.sectionOrder.every((k) => VALID_SECTIONS.includes(k))
+      ? parsed.settings!.sectionOrder
+      : fallback.settings.sectionOrder;
+
+  return {
+    basics: {
+      ...fallback.basics,
+      ...(parsed.basics ?? {}),
+      links: {
+        ...fallback.basics.links,
+        ...(parsed.basics?.links ?? {}),
+      },
+    },
+    news: Array.isArray(parsed.news) ? parsed.news : fallback.news,
+    education: Array.isArray(parsed.education) ? parsed.education : fallback.education,
+    papers: Array.isArray(parsed.papers) ? parsed.papers : fallback.papers,
+    internships: Array.isArray(parsed.internships)
+      ? parsed.internships
+      : fallback.internships,
+    honors: Array.isArray(parsed.honors) ? parsed.honors : fallback.honors,
+    settings: {
+      ...fallback.settings,
+      ...(parsed.settings ?? {}),
+      template,
+      fontStyle,
+      accent,
+      sectionOrder,
+      showSections: {
+        ...fallback.settings.showSections,
+        ...(parsed.settings?.showSections ?? {}),
+      },
+    },
+  };
+}
+
 export function getDefaultProfile(): ProfileData {
-  return JSON.parse(JSON.stringify(defaultProfile)) as ProfileData;
+  return normalizeProfile(defaultProfile as Partial<ProfileData>);
 }
 
 export function loadProfile(): ProfileData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return getDefaultProfile();
-    const parsed = JSON.parse(raw) as Partial<ProfileData>;
-    const fallback = getDefaultProfile();
-
-    const template = VALID_TEMPLATES.includes(parsed.settings?.template as TemplateId)
-      ? (parsed.settings!.template as TemplateId)
-      : fallback.settings.template;
-
-    const fontStyle = VALID_FONTS.includes(parsed.settings?.fontStyle as FontStyleId)
-      ? (parsed.settings!.fontStyle as FontStyleId)
-      : fallback.settings.fontStyle;
-
-    const accent = VALID_ACCENTS.includes(parsed.settings?.accent as SiteSettings['accent'])
-      ? (parsed.settings!.accent as SiteSettings['accent'])
-      : fallback.settings.accent;
-
-    const sectionOrder =
-      Array.isArray(parsed.settings?.sectionOrder) &&
-      parsed.settings!.sectionOrder.every((k) => VALID_SECTIONS.includes(k))
-        ? parsed.settings!.sectionOrder
-        : fallback.settings.sectionOrder;
-
-    return {
-      basics: {
-        ...fallback.basics,
-        ...(parsed.basics ?? {}),
-        links: {
-          ...fallback.basics.links,
-          ...(parsed.basics?.links ?? {}),
-        },
-      },
-      news: Array.isArray(parsed.news) ? parsed.news : fallback.news,
-      education: Array.isArray(parsed.education) ? parsed.education : fallback.education,
-      papers: Array.isArray(parsed.papers) ? parsed.papers : fallback.papers,
-      internships: Array.isArray(parsed.internships)
-        ? parsed.internships
-        : fallback.internships,
-      honors: Array.isArray(parsed.honors) ? parsed.honors : fallback.honors,
-      settings: {
-        ...fallback.settings,
-        ...(parsed.settings ?? {}),
-        template,
-        fontStyle,
-        accent,
-        sectionOrder,
-        showSections: {
-          ...fallback.settings.showSections,
-          ...(parsed.settings?.showSections ?? {}),
-        },
-      },
-    };
+    return normalizeProfile(JSON.parse(raw) as Partial<ProfileData>);
   } catch {
     return getDefaultProfile();
   }
