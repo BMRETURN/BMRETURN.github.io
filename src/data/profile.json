@@ -1,210 +1,333 @@
 {
   "basics": {
-    "name": "林知远",
-    "englishName": "Zhiyuan Lin",
-    "role": "M.S. Student in Computer Science",
-    "affiliation": "Tsinghua University",
-    "secondaryRole": "Research Intern",
-    "secondaryAffiliation": "ByteDance Seed",
-    "location": "Beijing, China",
-    "status": "Open to Research Collaboration",
-    "avatarUrl": "",
-    "bio": "我是林知远，目前在清华大学计算机科学与技术系攻读硕士学位。我的研究主要围绕多模态大语言模型、推理系统加速与自主智能体展开。\n\n现阶段我重点关注长上下文视觉推理中的动态稀疏架构，以及高效可复现的大模型训练与评测方法。欢迎通过邮件交流学术想法或合作机会。",
-    "bioEn": "I'm Zhiyuan Lin, an M.S. student in the Department of Computer Science and Technology at Tsinghua University. My research focuses on multimodal large language models, inference systems, and autonomous agents.\n\nCurrently, I study dynamic sparse architectures for long-horizon visual reasoning and efficient evaluation pipelines. I'm always happy to exchange research ideas or chat via email.",
+    "name": "邢雯彬",
+    "englishName": "Wenbin Xing",
+    "role": "M.S. Student",
+    "affiliation": "Sun Yat-sen University",
+    "affiliationUrl": "https://ise.sysu.edu.cn/",
+    "secondaryRole": "Incoming Ph.D. Student",
+    "secondaryAffiliation": "OmniAI Lab · CUHK-Shenzhen",
+    "secondaryAffiliationUrl": "https://ming1993li.github.io/",
+    "location": "Shenzhen / Guangzhou, China",
+    "status": "Actively Seeking Industry Internship Opportunities",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/109585995?v=4",
+    "bio": "我是**邢雯彬**，目前在[中山大学智能工程学院](https://ise.sysu.edu.cn/)攻读硕士学位，师从[张荣辉老师](https://scholar.google.com/citations?user=PhOn9ZgAAAAJ&hl=zh-CN)；本科毕业于[武汉理工大学计算机学院](https://www.whut.edu.cn/)，师从[罗芳副教授](https://ai.whut.edu.cn/szdw/jsml/202509/t20250919_1349781.shtml)。即将前往**香港中文大学（深圳）人工智能学院**攻读博士学位，加入[李明教授](https://ming1993li.github.io/)指导的 **OmniAI Lab**。\n\n我的研究主要聚焦于**多模态大语言模型（MLLMs）**、**语音智能**与**自主智能体**，重点探索视频多模态理解中的*组合幻觉评测与推理端优化*、细粒度视觉 Token 修正以及开放世界多模态异常检测。\n\n欢迎通过[邮件](mailto:xingwb@mail2.sysu.edu.cn)交流学术想法或探讨科研合作。同时，我目前正在**积极寻找工业界实习机会**，欢迎随时联系！",
+    "bioEn": "I am **Wenbin Xing**, currently an M.S. student at the [School of Intelligent Systems Engineering, Sun Yat-sen University (SYSU)](https://ise.sysu.edu.cn/), advised by [Prof. Ronghui Zhang](https://scholar.google.com/citations?user=PhOn9ZgAAAAJ&hl=zh-CN). Previously, I received my B.E. degree from the [School of Computer Science, Wuhan University of Technology (WHUT)](https://www.whut.edu.cn/), where I was advised by [Prof. Fang Luo](https://ai.whut.edu.cn/szdw/jsml/202509/t20250919_1349781.shtml). I will soon join the **School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen)** as a Ph.D. student in **OmniAI Lab**, advised by [Prof. Ming Li](https://ming1993li.github.io/).\n\nMy research focuses on **Multimodal Large Language Models (MLLMs)**, **Speech Intelligence**, and **Autonomous Agents**. Currently, I work on *compositional hallucination evaluation and decoding-time mitigation* for video MLLMs, fine-grained visual token patching, and open-world video inconsistency detection.\n\nI am always happy to exchange research ideas or discuss collaborations via [email](mailto:xingwb@mail2.sysu.edu.cn). I am also **actively seeking industry internship opportunities** — please feel free to reach out!",
     "interests": [
       "Multimodal LLMs",
-      "Inference Systems",
+      "Video Understanding",
+      "Speech Intelligence",
       "Autonomous Agents",
-      "Efficient AI"
+      "Hallucination Mitigation"
     ],
-    "highlightAuthorNames": ["Zhiyuan Lin", "Z. Lin", "林知远"],
+    "highlightAuthorNames": ["Wenbin Xing", "W. Xing", "W Xing", "邢雯彬"],
     "links": {
-      "email": "zhiyuan.lin@example.edu.cn",
-      "scholar": "https://scholar.google.com/",
-      "github": "https://github.com/zhiyuanlin",
-      "linkedin": "https://linkedin.com/",
-      "twitter": "https://x.com/",
+      "email": "xingwb@mail2.sysu.edu.cn",
+      "scholar": "https://scholar.google.com/citations?hl=en&user=0raoVBsAAAAJ&view_op=list_works&sortby=pubdate",
+      "github": "https://github.com/BMRETURN",
+      "huggingface": "https://huggingface.co/BMReturn",
+      "linkedin": "",
+      "twitter": "",
       "cv": ""
     }
   },
   "news": [
     {
       "id": "news-1",
-      "date": "02/2026",
-      "content": "One paper (SparseThink) accepted to CVPR 2026 as an Oral presentation."
+      "date": "2026",
+      "content": "One first-author paper (**OmniVCHall & TriCD**) accepted to **ICML 2026**! Code and dataset released on [GitHub](https://github.com/BMRETURN/OmniVCHall) & [Hugging Face](https://huggingface.co/datasets/BMReturn/OmniVCHall)."
     },
     {
       "id": "news-2",
-      "date": "10/2025",
-      "content": "Awarded the National Scholarship (Top 1%) by the Ministry of Education."
+      "date": "2026",
+      "content": "One paper (**MultiToP**) accepted to **EMNLP 2026** ([arXiv](https://arxiv.org/abs/2606.11792))."
     },
     {
       "id": "news-3",
-      "date": "09/2025",
-      "content": "One paper (KV-Sketch) accepted to NeurIPS 2025 (Spotlight)."
+      "date": "2026",
+      "content": "One first-author paper (**SMArT**) accepted to **IEEE TNNLS 2026**, and one paper accepted to **AAAI 2026**."
     },
     {
       "id": "news-4",
-      "date": "06/2025",
-      "content": "Joined ByteDance Seed as a Multimodal LLM Research Intern in Beijing."
+      "date": "2026",
+      "content": "Awarded the **BYD Scholarship** and **SYSU First-Class Scholarship** (2025–2026)."
     },
     {
       "id": "news-5",
-      "date": "05/2025",
-      "content": "One paper accepted to ACL 2025 Findings."
+      "date": "2025",
+      "content": "One paper (**MM-STFlowNet**) published in **IEEE T-ITS 2025** ([GitHub](https://github.com/BMRETURN/MM-STFlowNet))."
     }
   ],
   "education": [
     {
-      "id": "edu-1",
-      "school": "Tsinghua University",
-      "degree": "M.S., Dept. of Computer Science and Technology",
-      "advisor": "Advised by Prof. Wei Liu",
-      "startDate": "2024",
-      "endDate": "2027",
+      "id": "edu-phd",
+      "school": "The Chinese University of Hong Kong, Shenzhen",
+      "degree": "Incoming Ph.D. Student, School of Artificial Intelligence",
+      "advisor": "Advised by [Prof. Ming Li](https://ming1993li.github.io/) · OmniAI Lab",
+      "startDate": "2027",
+      "endDate": "Future",
       "logoUrl": "",
-      "url": "https://www.tsinghua.edu.cn/"
+      "url": "https://www.cuhk.edu.cn/"
     },
     {
-      "id": "edu-2",
-      "school": "Tsinghua University",
-      "degree": "B.E., Computer Science and Technology",
-      "advisor": "Outstanding Graduate · GPA 3.92 / 4.00",
-      "startDate": "2020",
-      "endDate": "2024",
+      "id": "edu-ms",
+      "school": "Sun Yat-sen University (SYSU)",
+      "degree": "M.S., School of Intelligent Systems Engineering",
+      "advisor": "Advised by [Prof. Ronghui Zhang](https://scholar.google.com/citations?user=PhOn9ZgAAAAJ&hl=zh-CN)",
+      "startDate": "2024.09",
+      "endDate": "2027.06",
       "logoUrl": "",
-      "url": "https://www.tsinghua.edu.cn/"
-    }
-  ],
-  "papers": [
-    {
-      "id": "paper-1",
-      "title": "SparseThink: Adaptive Token Routing for Long-Horizon Multimodal Reasoning",
-      "shortName": "SparseThink",
-      "keyword": "Multimodal Reasoning",
-      "authors": "Zhiyuan Lin*, Mingxuan Chen*, Hao Zhang, Wei Liu†",
-      "venue": "CVPR 2026",
-      "year": "2026",
-      "highlight": "Oral",
-      "selected": true,
-      "tldr": "SparseThink dynamically prunes redundant visual tokens during multi-step chain-of-thought reasoning via a lightweight router, achieving 2.4× inference speedup across five multimodal benchmarks.",
-      "abstract": "We propose SparseThink, a lightweight dynamic token routing framework that prunes redundant visual tokens during multi-step chain-of-thought reasoning, achieving 2.4x inference speedup with negligible accuracy degradation across five multimodal benchmarks.",
-      "imageUrl": "",
-      "links": {
-        "pdf": "https://arxiv.org/abs/2601.00001",
-        "code": "https://github.com/zhiyuanlin/sparsethink",
-        "arxiv": "https://arxiv.org/abs/2601.00001",
-        "project": "https://zhiyuanlin.github.io/sparsethink"
-      },
-      "bibtex": "@inproceedings{lin2026sparsethink,\n  title={SparseThink: Adaptive Token Routing for Long-Horizon Multimodal Reasoning},\n  author={Lin, Zhiyuan and Chen, Mingxuan and Zhang, Hao and Liu, Wei},\n  booktitle={CVPR},\n  year={2026}\n}"
+      "url": "https://ise.sysu.edu.cn/"
     },
     {
-      "id": "paper-2",
-      "title": "KV-Sketch: Sub-Linear Memory Compression for Streaming Agent Workflows",
-      "shortName": "KV-Sketch",
-      "keyword": "Inference Systems",
-      "authors": "Zhiyuan Lin, Yifan Wang, Jingjing Xu†",
-      "venue": "NeurIPS 2025",
-      "year": "2025",
-      "highlight": "Spotlight",
-      "selected": true,
-      "tldr": "A query-aware low-rank sketching mechanism for key-value caches in long-running tool-use agents, cutting peak GPU memory by 68% under 128K context workloads.",
-      "abstract": "KV-Sketch introduces a query-aware low-rank sketching mechanism for key-value caches in long-running tool-use agents, reducing peak GPU memory by 68% under 128K context workloads.",
-      "imageUrl": "",
-      "links": {
-        "pdf": "https://arxiv.org/abs/2505.00002",
-        "code": "https://github.com/zhiyuanlin/kv-sketch",
-        "arxiv": "https://arxiv.org/abs/2505.00002"
-      },
-      "bibtex": "@inproceedings{lin2025kvsketch,\n  title={KV-Sketch: Sub-Linear Memory Compression for Streaming Agent Workflows},\n  author={Lin, Zhiyuan and Wang, Yifan and Xu, Jingjing},\n  booktitle={NeurIPS},\n  year={2025}\n}"
-    },
-    {
-      "id": "paper-3",
-      "title": "Evaluating Tool-Augmented Code Agents in Real-World Repository Maintenance",
-      "shortName": "RepoAgent-Eval",
-      "keyword": "Coding Agents",
-      "authors": "Hao Zhang, Zhiyuan Lin, Rui Li, Wei Liu†",
-      "venue": "ACL 2025 Findings",
-      "year": "2025",
-      "highlight": "",
-      "selected": false,
-      "tldr": "A diagnostic benchmark analyzing failure modes of repository-level software engineering agents across 600 real-world pull requests.",
-      "abstract": "A systematic benchmark and diagnostic study analyzing failure modes of repository-level software engineering agents across 600 real-world pull requests.",
-      "imageUrl": "",
-      "links": {
-        "arxiv": "https://arxiv.org/abs/2502.00003",
-        "code": "https://github.com/zhiyuanlin/repo-agent-eval"
-      },
-      "bibtex": "@inproceedings{zhang2025evaluating,\n  title={Evaluating Tool-Augmented Code Agents in Real-World Repository Maintenance},\n  author={Zhang, Hao and Lin, Zhiyuan and Li, Rui and Liu, Wei},\n  booktitle={Findings of ACL},\n  year={2025}\n}"
+      "id": "edu-be",
+      "school": "Wuhan University of Technology (WHUT)",
+      "degree": "B.E., School of Computer Science",
+      "advisor": "Advised by [Prof. Fang Luo](https://ai.whut.edu.cn/szdw/jsml/202509/t20250919_1349781.shtml) · GPA Rank **3 / 212**",
+      "startDate": "2020.09",
+      "endDate": "2024.06",
+      "logoUrl": "",
+      "url": "https://www.whut.edu.cn/"
     }
   ],
   "internships": [
     {
-      "id": "intern-1",
-      "company": "ByteDance Seed",
-      "role": "MLLM Research Intern",
-      "team": "Multimodal Reasoning",
-      "location": "Beijing",
-      "startDate": "06/2025",
-      "endDate": "02/2026",
+      "id": "proj-cineslip",
+      "company": "CineSlipBench (Ongoing Research)",
+      "role": "Project Lead · Video Continuity & Narrative Inconsistency Benchmark",
+      "team": "Video MLLM & Open-World Anomaly",
+      "location": "Shenzhen / Guangzhou",
+      "startDate": "2026",
+      "endDate": "Present",
       "logoUrl": "",
-      "url": "https://seed.bytedance.com/",
+      "url": "https://github.com/BMRETURN",
       "highlights": [
-        "负责长上下文视觉推理模型的稀疏注意力与动态 Token 路由算法研发，相关工作发表于 CVPR 2026 (Oral)。",
-        "设计并落地多机多卡评测与推理加速管线，将高分辨率图文基准测试吞吐提升 2.1 倍。"
+        "面向影视剧与 vlog 场景中的**穿帮与叙事不一致**问题，构建开放世界视频多模态异常检测基准，覆盖现代物体误入、时代背景冲突与音画矛盾等真实场景。",
+        "提供精确到起止时间的多维度标注（穿帮类型、可定位证据描述与解释），并设计可扩展的 *定位-解释-修复* Harness 框架。"
       ]
     },
     {
-      "id": "intern-2",
-      "company": "Microsoft Research Asia",
-      "role": "Research Intern",
-      "team": "Systems & Networking Group",
-      "location": "Beijing",
-      "startDate": "07/2024",
-      "endDate": "01/2025",
+      "id": "proj-omnivchall",
+      "company": "OmniVCHall & TriCD (ICML 2026)",
+      "role": "First Author · Video MLLM Compositional Hallucination",
+      "team": "Benchmark & Decoding Optimization",
+      "location": "SYSU",
+      "startDate": "2025",
+      "endDate": "2026",
       "logoUrl": "",
-      "url": "https://www.msra.cn/",
+      "url": "https://github.com/BMRETURN/OmniVCHall",
       "highlights": [
-        "探索长周期 Agent 场景下的 KV Cache 压缩与调度策略，提出 KV-Sketch 方法并发表于 NeurIPS 2025。",
-        "基于 Triton 与 CUDA 编写核心算子，在 A100 集群上验证端到端延迟收益。"
+        "构建 **OmniVCHall** 评测基准：定义 8 类细粒度幻觉，包含 823 条高质量视频与 9,027 条视觉问答样本，覆盖 11 个领域。",
+        "提出无需更新模型参数的 **TriCD** 三通路对比解码框架，在 `Qwen3-VL-8B-Instruct` 等骨干上平均精度提升超 **10%**。"
       ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "paper-omnivchall",
+      "title": "Learning to Decode Against Compositional Hallucination in Video Multimodal Large Language Models",
+      "shortName": "OmniVCHall",
+      "keyword": "Video MLLM Hallucination",
+      "authors": "Wenbin Xing, Quanxing Zha, Lizheng Zu, Mengran Li, Ming Li, Junchi Yan",
+      "venue": "ICML 2026",
+      "year": "2026",
+      "highlight": "First Author",
+      "selected": true,
+      "tldr": "Introduces **OmniVCHall** (823 videos, 9,027 QA pairs across 8 fine-grained hallucination types) and **TriCD**, a parameter-free three-path contrastive decoding framework improving video MLLM accuracy by **>10%** on Qwen3-VL-8B-Instruct.",
+      "abstract": "We investigate compositional hallucinations caused by coupled spatiotemporal factors in video MLLMs. We build OmniVCHall with 8 fine-grained hallucination categories and adversarial options to prevent shortcut reasoning, and propose TriCD, a three-path contrastive decoding framework calibrated via reinforcement learning without updating backbone parameters.",
+      "imageUrl": "",
+      "links": {
+        "code": "https://github.com/BMRETURN/OmniVCHall",
+        "dataset": "https://huggingface.co/datasets/BMReturn/OmniVCHall"
+      },
+      "bibtex": "@inproceedings{xing2026omnivchall,\n  title={Learning to Decode Against Compositional Hallucination in Video Multimodal Large Language Models},\n  author={Xing, Wenbin and Zha, Quanxing and Zu, Lizheng and Li, Mengran and Li, Ming and Yan, Junchi},\n  booktitle={International Conference on Machine Learning (ICML)},\n  year={2026}\n}"
+    },
+    {
+      "id": "paper-multitop",
+      "title": "MultiToP: Learning to Patch Visual Tokens to Mitigate Hallucinations in Video Large Multimodal Models",
+      "shortName": "MultiToP",
+      "keyword": "Visual Token Patching",
+      "authors": "Yuansheng Gao, Wenbin Xing, Jiahao Yuan, Kaiwen Zhou, Han Bao, Zonghui Wang, Wenzhi Chen",
+      "venue": "EMNLP 2026",
+      "year": "2026",
+      "highlight": "",
+      "selected": true,
+      "tldr": "A lightweight inference-time **visual token patcher** that selectively replaces unreliable visual tokens with frozen backbones, boosting Qwen3-VL-4B-Instruct F1 by **+50.6%** on hallucination benchmarks while improving ActivityNetQA accuracy by **+18.6%**.",
+      "abstract": "MultiToP introduces a multimodal context-aware visual token patcher trained with information-guided ranking calibration, selectively patching unreliable visual tokens at inference time with negligible overhead while keeping the backbone frozen.",
+      "imageUrl": "",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2606.11792",
+        "pdf": "https://arxiv.org/pdf/2606.11792"
+      },
+      "bibtex": "@inproceedings{gao2026multitop,\n  title={MultiToP: Learning to Patch Visual Tokens to Mitigate Hallucinations in Video Large Multimodal Models},\n  author={Gao, Yuansheng and Xing, Wenbin and Yuan, Jiahao and Zhou, Kaiwen and Bao, Han and Wang, Zonghui and Chen, Wenzhi},\n  booktitle={EMNLP},\n  year={2026}\n}"
+    },
+    {
+      "id": "paper-smart",
+      "title": "SMArT: A Self-Driven Multiview Architecture Leveraging Large Language Models for Time Series Forecasting",
+      "shortName": "SMArT",
+      "keyword": "LLM for Time Series",
+      "authors": "Wenbin Xing, Mengran Li, Boyu Zhang, Junzhou Chen, Ronghui Zhang, Yongfu Li, Zhigang Xu, Liang Lin",
+      "venue": "IEEE TNNLS 2026",
+      "year": "2026",
+      "highlight": "First Author",
+      "selected": true,
+      "tldr": "A self-driven multiview architecture harnessing large language models for accurate and generalizable multivariate time series forecasting.",
+      "abstract": "",
+      "imageUrl": "",
+      "links": {
+        "dataset": "https://huggingface.co/datasets/BMReturn/Time-Series"
+      },
+      "bibtex": "@article{xing2026smart,\n  title={SMArT: A Self-Driven Multiview Architecture Leveraging Large Language Models for Time Series Forecasting},\n  author={Xing, Wenbin and Li, Mengran and Zhang, Boyu and Chen, Junzhou and Zhang, Ronghui and Li, Yongfu and Xu, Zhigang and Lin, Liang},\n  journal={IEEE Transactions on Neural Networks and Learning Systems},\n  year={2026}\n}"
+    },
+    {
+      "id": "paper-aaai2026",
+      "title": "Learning Cell-Aware Hierarchical Multi-Modal Representations for Robust Molecular Modeling",
+      "shortName": "CellMol",
+      "keyword": "Multimodal AI4Science",
+      "authors": "Mengran Li, Zelin Zang, Wenbin Xing, Junzhou Chen, Ronghui Zhang, Jiebo Luo, Stan Z. Li",
+      "venue": "AAAI 2026",
+      "year": "2026",
+      "highlight": "",
+      "selected": true,
+      "tldr": "Learns cell-aware hierarchical multimodal representations to improve robustness and generalization in molecular property modeling.",
+      "abstract": "",
+      "imageUrl": "",
+      "links": {},
+      "bibtex": "@inproceedings{li2026cellaware,\n  title={Learning Cell-Aware Hierarchical Multi-Modal Representations for Robust Molecular Modeling},\n  author={Li, Mengran and Zang, Zelin and Xing, Wenbin and Chen, Junzhou and Zhang, Ronghui and Luo, Jiebo and Li, Stan Z.},\n  booktitle={AAAI},\n  year={2026}\n}"
+    },
+    {
+      "id": "paper-opsd",
+      "title": "Can Vision-Language Models Stay Helpful When Facing Implicit Risks? Intent-Privilege OPSD for Efficient Safety-Helpfulness Alignment",
+      "shortName": "Intent-Privilege OPSD",
+      "keyword": "VLM Safety Alignment",
+      "authors": "H. Deng, Wenbin Xing, G. Xu, T. He, J. Zheng, C. Li, Z. Zhu, Ming Li",
+      "venue": "arXiv 2026",
+      "year": "2026",
+      "highlight": "",
+      "selected": false,
+      "tldr": "Proposes Intent-Privilege OPSD to balance safety and helpfulness in Vision-Language Models under implicit risk scenarios.",
+      "abstract": "",
+      "imageUrl": "",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2609.37837",
+        "pdf": "https://arxiv.org/pdf/2609.37837"
+      },
+      "bibtex": ""
+    },
+    {
+      "id": "paper-mmstflownet",
+      "title": "MM-STFlowNet: A Transportation Hub-Oriented Multi-Mode Passenger Flow Prediction Method via Spatial-Temporal Dynamic Graph Modeling",
+      "shortName": "MM-STFlowNet",
+      "keyword": "Spatiotemporal Graph",
+      "authors": "Ronghui Zhang, Wenbin Xing, Mengran Li, Zihan Wang, Junzhou Chen, Xiaolei Ma, Zhiyuan Liu, Zhengbing He",
+      "venue": "IEEE T-ITS 2025",
+      "year": "2025",
+      "highlight": "",
+      "selected": true,
+      "tldr": "Models multi-mode passenger flow across transportation hubs via spatial-temporal dynamic graph neural networks.",
+      "abstract": "",
+      "imageUrl": "",
+      "links": {
+        "code": "https://github.com/BMRETURN/MM-STFlowNet"
+      },
+      "bibtex": "@article{zhang2025mmstflownet,\n  title={MM-STFlowNet: A Transportation Hub-Oriented Multi-Mode Passenger Flow Prediction Method via Spatial-Temporal Dynamic Graph Modeling},\n  author={Zhang, Ronghui and Xing, Wenbin and Li, Mengran and Wang, Zihan and Chen, Junzhou and Ma, Xiaolei and Liu, Zhiyuan and He, Zhengbing},\n  journal={IEEE Transactions on Intelligent Transportation Systems},\n  volume={26},\n  number={11},\n  pages={20450--20463},\n  year={2025}\n}"
+    },
+    {
+      "id": "paper-morse",
+      "title": "MORSE: Molecular Representation Learning via Structured Semantic Extraction Across Hierarchical and Asymmetric Biological Modalities",
+      "shortName": "MORSE",
+      "keyword": "Molecular Representation",
+      "authors": "Ronghui Zhang, Mengran Li, Wenbin Xing, B. Li, C. Zhang, W. Tu, Y. Li, R. Wang",
+      "venue": "Pattern Recognition 2026",
+      "year": "2026",
+      "highlight": "",
+      "selected": false,
+      "tldr": "",
+      "abstract": "",
+      "imageUrl": "",
+      "links": {},
+      "bibtex": ""
+    },
+    {
+      "id": "paper-cellscientist",
+      "title": "CellScientist: Dual-Space Hierarchical Orchestration for Closed-Loop Refinement of Virtual Cell Models",
+      "shortName": "CellScientist",
+      "keyword": "Scientific Agents",
+      "authors": "Mengran Li, B. Li, J. Wang, Wenbin Xing, Y. Dong, C. Zhang, et al.",
+      "venue": "arXiv 2026",
+      "year": "2026",
+      "highlight": "",
+      "selected": false,
+      "tldr": "",
+      "abstract": "",
+      "imageUrl": "",
+      "links": {
+        "arxiv": "https://arxiv.org/abs/2605.07335",
+        "pdf": "https://arxiv.org/pdf/2605.07335"
+      },
+      "bibtex": ""
+    },
+    {
+      "id": "paper-ocean2023",
+      "title": "A Hierarchical Methodology for Vessel Traffic Flow Prediction Using Bayesian Tensor Decomposition and Similarity Grouping",
+      "shortName": "Bayesian Tensor Flow",
+      "keyword": "Traffic Forecasting",
+      "authors": "Wenbin Xing, J. Wang, K. Zhou, H. Li, Y. Li, Z. Yang",
+      "venue": "Ocean Engineering 2023",
+      "year": "2023",
+      "highlight": "First Author",
+      "selected": false,
+      "tldr": "",
+      "abstract": "",
+      "imageUrl": "",
+      "links": {},
+      "bibtex": ""
     }
   ],
   "honors": [
     {
-      "id": "honor-1",
-      "title": "国家奖学金 (National Scholarship)",
-      "issuer": "Ministry of Education of China",
-      "date": "10/2025",
-      "level": "Top 1%",
-      "description": "研究生阶段综合测评与科研成果排名年级前 1%",
+      "id": "honor-byd",
+      "title": "比亚迪社会奖学金 (BYD Scholarship)",
+      "issuer": "Sun Yat-sen University",
+      "date": "2025–2026",
+      "level": "Social Scholarship",
+      "description": "研究生阶段社会奖学金",
       "logoUrl": ""
     },
     {
-      "id": "honor-2",
-      "title": "ICPC Asia Regional Contest — Gold Medal",
-      "issuer": "ICPC Foundation",
-      "date": "11/2024",
-      "level": "Gold Medal",
-      "description": "Ranked 4th in the regional finals",
+      "id": "honor-sysu1",
+      "title": "中山大学一等奖学金 (First-Class Scholarship)",
+      "issuer": "Sun Yat-sen University",
+      "date": "2025–2026",
+      "level": "First-Class",
+      "description": "硕士阶段综合学业与科研一等奖学金",
       "logoUrl": ""
     },
     {
-      "id": "honor-3",
-      "title": "清华大学优秀毕业生",
-      "issuer": "Tsinghua University",
-      "date": "06/2024",
-      "level": "Honor",
-      "description": "Undergraduate GPA 3.92 / 4.00 · Outstanding Thesis",
+      "id": "honor-sysu2",
+      "title": "中山大学二等奖学金 (Second-Class Scholarship)",
+      "issuer": "Sun Yat-sen University",
+      "date": "2024–2025",
+      "level": "Second-Class",
+      "description": "硕士阶段综合学业与科研二等奖学金",
       "logoUrl": ""
     },
     {
-      "id": "honor-4",
-      "title": "学业优秀一等奖学金",
-      "issuer": "Tsinghua University",
-      "date": "2021–2024",
-      "level": "",
-      "description": "连续三年获得本科生综合优秀奖学金",
+      "id": "honor-nat",
+      "title": "国家级竞赛奖项 × 1 & 省级竞赛奖项 × 2",
+      "issuer": "Wuhan University of Technology",
+      "date": "2020–2024",
+      "level": "National & Provincial",
+      "description": "本科期间获国家级奖项 1 项、省级奖项 2 项",
+      "logoUrl": ""
+    },
+    {
+      "id": "honor-whut",
+      "title": "武汉理工大学一等奖学金 & 校三好学生",
+      "issuer": "Wuhan University of Technology",
+      "date": "2020–2022",
+      "level": "GPA 3 / 212",
+      "description": "本科专业成绩排名 **3 / 212**，连续获一等奖学金与校三好学生称号",
       "logoUrl": ""
     }
   ],

@@ -1,6 +1,7 @@
 export interface SocialLinks {
   email?: string;
   github?: string;
+  huggingface?: string;
   scholar?: string;
   linkedin?: string;
   twitter?: string;
@@ -13,8 +14,10 @@ export interface ProfileBasics {
   englishName: string;
   role: string;
   affiliation: string;
+  affiliationUrl?: string;
   secondaryRole?: string;
   secondaryAffiliation?: string;
+  secondaryAffiliationUrl?: string;
   location: string;
   status?: string;
   avatarUrl: string;
@@ -45,6 +48,7 @@ export interface EducationItem {
 export interface PaperLinks {
   pdf?: string;
   code?: string;
+  dataset?: string;
   arxiv?: string;
   project?: string;
 }

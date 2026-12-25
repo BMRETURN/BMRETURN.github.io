@@ -11,11 +11,13 @@ import {
   Moon,
   Pencil,
   Printer,
+  Smile,
   Sun,
   Twitter,
 } from 'lucide-react';
 import { PaperItem, ProfileData, SectionKey } from '../types';
 import { getInitials, splitAuthorsForHighlight } from '../utils/helpers';
+import { RichText } from './RichText';
 
 interface HomepageViewProps {
   data: ProfileData;
@@ -50,11 +52,12 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
     return papers;
   }, [papers, paperFilter, hasSelectedPapers]);
 
-  // Group papers by venue prefix (e.g. "CVPR", "NeurIPS", "ACL") for the Core Papers summary grid
   const venueSummary = useMemo(() => {
     const map = new Map<string, PaperItem[]>();
     for (const p of papers) {
-      const venueKey = (p.venue || 'Preprint').split(/\s+/)[0];
+      const venueKey = (p.venue || 'Preprint')
+        .replace(/\b20\d{2}\b/g, '')
+        .trim() || p.venue || 'Preprint';
       const list = map.get(venueKey) ?? [];
       list.push(p);
       map.set(venueKey, list);
@@ -91,6 +94,12 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
       label: 'GitHub',
       href: basics.links.github,
       icon: <Code2 size={11} />,
+    },
+    basics.links.huggingface && {
+      key: 'huggingface',
+      label: 'Hugging Face',
+      href: basics.links.huggingface,
+      icon: <Smile size={11} />,
     },
     basics.links.linkedin && {
       key: 'linkedin',
@@ -140,7 +149,9 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
               {news.map((item) => (
                 <li key={item.id}>
                   <span className="classic-news-date">{item.date}</span>
-                  <span>{item.content}</span>
+                  <span>
+                    <RichText text={item.content} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -184,7 +195,9 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                       </div>
                       <div className="classic-exp-role">{edu.degree}</div>
                       <div className="classic-exp-subrow">
-                        <span className="classic-exp-advisor">{edu.advisor || ''}</span>
+                        <span className="classic-exp-advisor">
+                          <RichText text={edu.advisor} />
+                        </span>
                         <span className="classic-exp-date">
                           {edu.startDate} – {edu.endDate}
                         </span>
@@ -198,7 +211,7 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
 
           {hasIntern && (
             <div className="classic-exp-col">
-              <h2>Experience</h2>
+              <h2>Experience &amp; Research</h2>
               <ul className="classic-exp-list">
                 {internships.map((item) => (
                   <li key={item.id} className="classic-exp-item">
@@ -231,7 +244,9 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                       {item.highlights.filter(Boolean).length > 0 && (
                         <ul className="exp-bullets">
                           {item.highlights.filter(Boolean).map((h, i) => (
-                            <li key={i}>{h}</li>
+                            <li key={i}>
+                              <RichText text={h} />
+                            </li>
                           ))}
                         </ul>
                       )}
@@ -335,6 +350,13 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                     </a>
                   );
                 }
+                if (paper.links.dataset) {
+                  resourceLinks.push(
+                    <a key="dataset" href={paper.links.dataset} target="_blank" rel="noreferrer">
+                      Dataset
+                    </a>
+                  );
+                }
                 if (paper.links.project) {
                   resourceLinks.push(
                     <a key="project" href={paper.links.project} target="_blank" rel="noreferrer">
@@ -382,9 +404,9 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                       <div>
                         <div className="classic-pub-title-row">
                           <h4 className="classic-pub-title">
-                            {paper.links.pdf || paper.links.arxiv ? (
+                            {paper.links.pdf || paper.links.arxiv || paper.links.code ? (
                               <a
-                                href={paper.links.pdf || paper.links.arxiv}
+                                href={paper.links.pdf || paper.links.arxiv || paper.links.code}
                                 target="_blank"
                                 rel="noreferrer"
                               >
@@ -433,7 +455,7 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                     {paper.tldr && (
                       <p className="classic-pub-tldr">
                         <strong>TL;DR</strong>
-                        {paper.tldr}
+                        <RichText text={paper.tldr} />
                       </p>
                     )}
 
@@ -476,7 +498,7 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
     return (
       <section key="honors" id="awards" className="classic-card">
         <div className="classic-card-head">
-          <h2>Awards</h2>
+          <h2>Honors &amp; Awards</h2>
         </div>
         {honors.length === 0 ? (
           <div className="empty-state">暂无荣誉奖项，可在编辑界面中添加。</div>
@@ -499,7 +521,12 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                 <span className="classic-award-date">{honor.date}</span>
                 <span className="classic-award-meta">
                   {honor.issuer}
-                  {honor.description ? ` — ${honor.description}` : ''}
+                  {honor.description ? (
+                    <>
+                      {' — '}
+                      <RichText text={honor.description} />
+                    </>
+                  ) : null}
                 </span>
               </li>
             ))}
@@ -598,13 +625,29 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                 {(basics.role || basics.affiliation) && (
                   <div className="classic-role-col">
                     <span className="classic-role-label">{basics.role}</span>
-                    <span className="classic-role-affil">{basics.affiliation}</span>
+                    <span className="classic-role-affil">
+                      {basics.affiliationUrl ? (
+                        <a href={basics.affiliationUrl} target="_blank" rel="noreferrer">
+                          {basics.affiliation}
+                        </a>
+                      ) : (
+                        basics.affiliation
+                      )}
+                    </span>
                   </div>
                 )}
                 {(basics.secondaryRole || basics.secondaryAffiliation) && (
                   <div className="classic-role-col">
                     <span className="classic-role-label">{basics.secondaryRole}</span>
-                    <span className="classic-role-affil">{basics.secondaryAffiliation}</span>
+                    <span className="classic-role-affil">
+                      {basics.secondaryAffiliationUrl ? (
+                        <a href={basics.secondaryAffiliationUrl} target="_blank" rel="noreferrer">
+                          {basics.secondaryAffiliation}
+                        </a>
+                      ) : (
+                        basics.secondaryAffiliation
+                      )}
+                    </span>
                   </div>
                 )}
               </div>
@@ -633,7 +676,20 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
               )}
             </div>
 
-            {activeBio && <div className="classic-bio">{activeBio}</div>}
+            {basics.status && (
+              <div>
+                <span className="classic-status-badge">
+                  <span className="classic-status-dot" />
+                  {basics.status}
+                </span>
+              </div>
+            )}
+
+            {activeBio && (
+              <div className="classic-bio">
+                <RichText text={activeBio} />
+              </div>
+            )}
 
             {basics.interests.length > 0 && (
               <div className="classic-interests">

@@ -28,6 +28,7 @@ import {
   loadGitHubConfig,
   publishProfileToGitHub,
   saveGitHubConfig,
+  testGitHubConnection,
 } from '../utils/github';
 import {
   EducationItem,
@@ -128,19 +129,33 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
   const [toast, setToast] = useState<string | null>(null);
   const [ghConfig, setGhConfig] = useState<GitHubPublishConfig>(() => loadGitHubConfig());
   const [isPublishing, setIsPublishing] = useState(false);
+  const [ghStatus, setGhStatus] = useState<string | null>(null);
 
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
 
   const showToast = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 3000);
+    setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 5000);
   };
 
   const updateGhConfig = (patch: Partial<GitHubPublishConfig>) => {
     const next = { ...ghConfig, ...patch };
     setGhConfig(next);
     saveGitHubConfig(next);
+  };
+
+  const handleTestGitHub = async () => {
+    setGhStatus('正在检测连接...');
+    try {
+      const msg = await testGitHubConnection(ghConfig);
+      setGhStatus(msg);
+      showToast(msg);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '连接失败';
+      setGhStatus(msg);
+      showToast(msg);
+    }
   };
 
   const handlePublishToGitHub = async () => {
@@ -150,12 +165,17 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
       return;
     }
     setIsPublishing(true);
+    setGhStatus('正在提交到 GitHub...');
     try {
       await publishProfileToGitHub(data, ghConfig);
       clearSavedProfile();
-      showToast('已推送到 GitHub！约 40 秒后主页自动更新生效');
+      const okMsg = '已成功推送到 GitHub！约 40 秒后主页自动构建生效';
+      setGhStatus(okMsg);
+      showToast(okMsg);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : '发布失败');
+      const msg = err instanceof Error ? err.message : '发布失败';
+      setGhStatus(msg);
+      showToast(msg);
     } finally {
       setIsPublishing(false);
     }
@@ -590,20 +610,35 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                 </div>
 
                 <div className="form-field">
-                  <label className="form-label">英文简介 (English Bio — 填写后自动出现中英切换标签)</label>
+                  <label className="form-label">
+                    状态提示（可选，例如 Seeking Industry Internship）
+                  </label>
+                  <input
+                    className="form-input"
+                    value={data.basics.status ?? ''}
+                    onChange={(e) => updateBasics({ status: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-field">
+                  <label className="form-label">
+                    英文简介 (支持 **加粗**、*斜体*、[文字](https://链接))
+                  </label>
                   <textarea
                     className="form-textarea"
-                    rows={4}
+                    rows={5}
                     value={data.basics.bioEn ?? ''}
                     onChange={(e) => updateBasics({ bioEn: e.target.value })}
                   />
                 </div>
 
                 <div className="form-field">
-                  <label className="form-label">中文简介 (Chinese Bio)</label>
+                  <label className="form-label">
+                    中文简介 (支持 **加粗**、*斜体*、[文字](https://链接))
+                  </label>
                   <textarea
                     className="form-textarea"
-                    rows={4}
+                    rows={5}
                     value={data.basics.bio}
                     onChange={(e) => updateBasics({ bio: e.target.value })}
                   />
@@ -675,6 +710,14 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                       className="form-input"
                       value={data.basics.links.github ?? ''}
                       onChange={(e) => updateSocialLink('github', e.target.value)}
+                    />
+                  </div>
+                  <div className="form-field">
+                    <label className="form-label">Hugging Face</label>
+                    <input
+                      className="form-input"
+                      value={data.basics.links.huggingface ?? ''}
+                      onChange={(e) => updateSocialLink('huggingface', e.target.value)}
                     />
                   </div>
                   <div className="form-field">
@@ -1201,6 +1244,18 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                               />
                             </div>
                             <div className="form-field">
+                              <label className="form-label">Dataset / HF 链接</label>
+                              <input
+                                className="form-input"
+                                value={paper.links.dataset ?? ''}
+                                onChange={(e) =>
+                                  updatePaper(paper.id, {
+                                    links: { ...paper.links, dataset: e.target.value },
+                                  })
+                                }
+                              />
+                            </div>
+                            <div className="form-field">
                               <label className="form-label">Project Page 链接</label>
                               <input
                                 className="form-input"
@@ -1523,6 +1578,13 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                   <div className="export-actions">
                     <button
                       type="button"
+                      className="btn"
+                      onClick={handleTestGitHub}
+                    >
+                      测试 Token 连接
+                    </button>
+                    <button
+                      type="button"
                       className="btn primary"
                       disabled={isPublishing}
                       onClick={handlePublishToGitHub}
@@ -1530,6 +1592,11 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                       <Send size={13} /> {isPublishing ? '发布中...' : '立即发布到 GitHub'}
                     </button>
                   </div>
+                  {ghStatus && (
+                    <p style={{ marginTop: 10, marginBottom: 0, fontSize: 12, color: 'var(--home-accent)' }}>
+                      {ghStatus}
+                    </p>
+                  )}
                 </div>
 
                 <div className="form-section-title">备份与离线导出</div>

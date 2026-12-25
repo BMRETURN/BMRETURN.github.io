@@ -42,6 +42,49 @@ function toBase64Utf8(str: string): string {
   return btoa(binary);
 }
 
+function buildHeaders(token: string): Record<string, string> {
+  return {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${token.trim()}`,
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+}
+
+export async function testGitHubConnection(cfg: GitHubPublishConfig): Promise<string> {
+  const owner = cfg.owner.trim();
+  const repo = cfg.repo.trim();
+  const token = cfg.token.trim();
+  if (!owner || !repo || !token) {
+    throw new Error('请先填写用户名、仓库名和 Token');
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(
+      `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+      { headers: buildHeaders(token), cache: 'no-store' }
+    );
+  } catch {
+    throw new Error('无法连接 api.github.com，请检查网络/代理设置');
+  }
+
+  if (res.status === 401) {
+    throw new Error('Token 无效或已过期 (401)');
+  }
+  if (res.status === 404) {
+    throw new Error(`找不到仓库 ${owner}/${repo} 或 Token 无访问权限 (404)`);
+  }
+  if (!res.ok) {
+    throw new Error(`连接失败 (HTTP ${res.status})`);
+  }
+
+  const info = (await res.json()) as { permissions?: { push?: boolean } };
+  if (info.permissions && !info.permissions.push) {
+    throw new Error('该 Token 只有只读权限，缺少 repo / Contents 写入权限');
+  }
+  return `连接成功！已获得 ${owner}/${repo} 写入权限`;
+}
+
 export async function publishProfileToGitHub(
   data: ProfileData,
   cfg: GitHubPublishConfig
@@ -57,41 +100,56 @@ export async function publishProfileToGitHub(
 
   const filePath = 'src/data/profile.json';
   const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
-
-  const headers: Record<string, string> = {
-    Accept: 'application/vnd.github+json',
-    Authorization: `Bearer ${token}`,
-    'X-GitHub-Api-Version': '2022-11-28',
-  };
+  const headers = buildHeaders(token);
 
   let sha: string | undefined;
-  const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+  let getRes: Response;
+  try {
+    getRes = await fetch(
+      `${apiUrl}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`,
+      { headers, cache: 'no-store' }
+    );
+  } catch {
+    throw new Error('网络请求失败：浏览器无法访问 api.github.com，请确认代理已开启');
+  }
+
   if (getRes.ok) {
     const existing = (await getRes.json()) as { sha?: string };
     sha = existing.sha;
-  } else if (getRes.status === 401 || getRes.status === 403) {
-    throw new Error('GitHub Token 无效或权限不足，请检查是否勾选了 Contents: Read and write 权限');
+  } else if (getRes.status === 401) {
+    throw new Error('Token 无效或已过期 (401)，请重新生成 Token');
+  } else if (getRes.status === 403) {
+    throw new Error('权限不足 (403)：Classic Token 需勾选 repo，Fine-grained 需勾选 Contents: Read and write');
   } else if (getRes.status !== 404) {
-    throw new Error(`读取仓库文件失败 (${getRes.status})`);
+    throw new Error(`读取仓库文件失败 (HTTP ${getRes.status})`);
   }
 
   const content = JSON.stringify(data, null, 2) + '\n';
-  const putRes = await fetch(apiUrl, {
-    method: 'PUT',
-    headers: {
-      ...headers,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      message: 'chore: update homepage profile via web editor',
-      content: toBase64Utf8(content),
-      branch,
-      ...(sha ? { sha } : {}),
-    }),
-  });
+  let putRes: Response;
+  try {
+    putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: {
+        ...headers,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        message: 'chore: update homepage profile via web editor',
+        content: toBase64Utf8(content),
+        branch,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+  } catch {
+    throw new Error('提交失败：网络中断或无法连接 api.github.com');
+  }
 
   if (!putRes.ok) {
-    const errText = await putRes.text().catch(() => '');
-    throw new Error(`发布失败 (${putRes.status})${errText ? `: ${errText.slice(0, 120)}` : ''}`);
+    const errJson = (await putRes.json().catch(() => null)) as { message?: string } | null;
+    const detail = errJson?.message ? ` (${errJson.message})` : '';
+    if (putRes.status === 409) {
+      throw new Error(`仓库文件刚被更新导致版本冲突 (409)，请再点一次发布即可${detail}`);
+    }
+    throw new Error(`发布失败 HTTP ${putRes.status}${detail}`);
   }
 }
