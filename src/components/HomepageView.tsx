@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Award,
   BookOpen,
@@ -40,9 +40,6 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
 }) => {
   const { basics, news, education, papers, internships, honors, settings } = data;
   const [bioLang, setBioLang] = useState<'zh' | 'en'>(basics.bioEn ? 'en' : 'zh');
-  const [paperFilter, setPaperFilter] = useState<'all' | 'selected'>(
-    settings.defaultPaperFilter ?? 'all'
-  );
   const [openAbstractId, setOpenAbstractId] = useState<string | null>(null);
   const [openBibtexId, setOpenBibtexId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -56,15 +53,6 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
     bioLang === 'zh'
       ? basics.statusDesc || basics.statusDescEn
       : basics.statusDescEn || basics.statusDesc;
-
-  const hasSelectedPapers = useMemo(() => papers.some((p) => p.selected), [papers]);
-
-  const visiblePapers = useMemo(() => {
-    if (paperFilter === 'selected' && hasSelectedPapers) {
-      return papers.filter((p) => p.selected);
-    }
-    return papers;
-  }, [papers, paperFilter, hasSelectedPapers]);
 
   const identities = [
     (basics.role || basics.affiliation) && {
@@ -134,31 +122,13 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
               <FileText size={19} className="acad-section-icon" />
               <span>Selected Publications</span>
             </h1>
-            {hasSelectedPapers && papers.length > 1 && (
-              <div className="filter-pills">
-                <button
-                  type="button"
-                  className={`filter-pill ${paperFilter === 'all' ? 'active' : ''}`}
-                  onClick={() => setPaperFilter('all')}
-                >
-                  All ({papers.length})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-pill ${paperFilter === 'selected' ? 'active' : ''}`}
-                  onClick={() => setPaperFilter('selected')}
-                >
-                  Selected
-                </button>
-              </div>
-            )}
           </div>
 
-          {visiblePapers.length === 0 ? (
+          {papers.length === 0 ? (
             <div className="empty-state">暂无论文记录，可在编辑界面中添加。</div>
           ) : (
             <div>
-              {visiblePapers.map((paper) => {
+              {papers.map((paper) => {
                 const segs = splitAuthorsForHighlight(
                   paper.authors,
                   basics.highlightAuthorNames

@@ -1043,16 +1043,6 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                               onChange={(val) => updatePaper(paper.id, { tldr: val })}
                             />
                           </div>
-                          <label className="checkbox-row">
-                            <input
-                              type="checkbox"
-                              checked={paper.selected}
-                              onChange={(e) =>
-                                updatePaper(paper.id, { selected: e.target.checked })
-                              }
-                            />
-                            <span>标记为精选论文 (Selected)</span>
-                          </label>
                           <div className="form-grid">
                             <div className="form-field">
                               <label className="form-label">Paper / PDF 链接</label>
@@ -1597,26 +1587,6 @@ export const EditorStudio: React.FC<EditorStudioProps> = ({
                         {f.label}
                       </button>
                     ))}
-                  </div>
-                </div>
-
-                <div className="form-field">
-                  <label className="form-label">论文列表默认展示</label>
-                  <div className="swatch-row">
-                    <button
-                      type="button"
-                      className={`swatch-btn ${(data.settings.defaultPaperFilter ?? 'all') === 'all' ? 'active' : ''}`}
-                      onClick={() => updateSettings({ defaultPaperFilter: 'all' })}
-                    >
-                      默认展示全部论文
-                    </button>
-                    <button
-                      type="button"
-                      className={`swatch-btn ${data.settings.defaultPaperFilter === 'selected' ? 'active' : ''}`}
-                      onClick={() => updateSettings({ defaultPaperFilter: 'selected' })}
-                    >
-                      默认仅展示精选 (Selected)
-                    </button>
                   </div>
                 </div>
 
