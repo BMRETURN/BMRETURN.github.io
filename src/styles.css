@@ -619,6 +619,15 @@ select {
   flex-shrink: 0;
 }
 
+.paper-thumb-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .paper-box-image img {
   display: block;
   width: 100%;
@@ -628,6 +637,73 @@ select {
   padding: 4px;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.14);
   object-fit: contain;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.paper-thumb-btn:hover img {
+  transform: translateY(-1px);
+  box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.acad-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 18, 24, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  cursor: zoom-out;
+}
+
+.acad-lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.acad-lightbox-close:hover {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.acad-lightbox-content {
+  max-width: 92vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: default;
+}
+
+.acad-lightbox-content img {
+  max-width: 92vw;
+  max-height: 80vh;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.acad-lightbox-caption {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.5px;
+  text-align: center;
+  max-width: 760px;
+  line-height: 1.45;
 }
 
 .paper-badge {

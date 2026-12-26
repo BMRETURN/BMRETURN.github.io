@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Award,
   BookOpen,
@@ -20,6 +20,7 @@ import {
   Sun,
   Twitter,
   User,
+  X,
 } from 'lucide-react';
 import { PaperItem, ProfileData, SectionKey } from '../types';
 import { getInitials, splitAuthorsForHighlight } from '../utils/helpers';
@@ -43,6 +44,16 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
   const [openBibtexId, setOpenBibtexId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightbox]);
 
   const hasBilingualBio = Boolean(basics.bio?.trim() && basics.bioEn?.trim());
   const activeBio =
@@ -146,9 +157,16 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                             {paper.highlight ? ` · ${paper.highlight}` : ''}
                           </div>
                         )}
-                        <a href={paper.imageUrl} target="_blank" rel="noreferrer" title="点击查看大图">
+                        <button
+                          type="button"
+                          className="paper-thumb-btn"
+                          title="点击放大查看"
+                          onClick={() =>
+                            setLightbox({ src: paper.imageUrl!, alt: paper.title })
+                          }
+                        >
                           <img src={paper.imageUrl} alt={paper.title} />
-                        </a>
+                        </button>
                       </div>
                     )}
 
@@ -655,6 +673,30 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
           </footer>
         </main>
       </div>
+
+      {lightbox && (
+        <div
+          className="acad-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.alt}
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            className="acad-lightbox-close"
+            onClick={() => setLightbox(null)}
+            aria-label="Close"
+            title="关闭 (Esc)"
+          >
+            <X size={20} />
+          </button>
+          <div className="acad-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <img src={lightbox.src} alt={lightbox.alt} />
+            {lightbox.alt && <div className="acad-lightbox-caption">{lightbox.alt}</div>}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
