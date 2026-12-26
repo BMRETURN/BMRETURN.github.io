@@ -266,10 +266,28 @@
   ],
   "honors": [
     {
+      "id": "honor-my4aktj9-w95l",
+      "title": "校一等奖学金",
+      "issuer": "Sun Yat-sen University",
+      "date": "09/2026",
+      "level": "",
+      "description": "",
+      "logoUrl": ""
+    },
+    {
       "id": "honor-my49awiy-yxc6",
       "title": "研究生国家奖学金",
       "issuer": "Sun Yat-sen University",
       "date": "09/2026",
+      "level": "",
+      "description": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "honor-my4aiawn-65kk",
+      "title": "校一等奖学金",
+      "issuer": "Sun Yat-sen University",
+      "date": "09/2025",
       "level": "",
       "description": "",
       "logoUrl": ""
@@ -284,11 +302,29 @@
       "logoUrl": ""
     },
     {
+      "id": "honor-my4aiai1-0zzq",
+      "title": "校二等奖学金",
+      "issuer": "Sun Yat-sen University",
+      "date": "09/2024",
+      "level": "",
+      "description": "",
+      "logoUrl": ""
+    },
+    {
       "id": "honor-my49cfll-jmpa",
       "title": "武汉理工大学优秀毕业生",
       "issuer": "Wuhan University of Technology",
       "date": "06/2024",
       "level": "",
+      "description": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "honor-whut",
+      "title": "国家励志奖学金",
+      "issuer": "Wuhan University of Technology",
+      "date": "09/2023",
+      "level": "GPA 3 / 212",
       "description": "",
       "logoUrl": ""
     },
@@ -311,11 +347,20 @@
       "logoUrl": ""
     },
     {
-      "id": "honor-whut",
-      "title": "国家励志奖学金",
+      "id": "honor-my4af8p0-lpkc",
+      "title": "校一等奖学金",
       "issuer": "Wuhan University of Technology",
       "date": "09/2022",
-      "level": "GPA 3 / 212",
+      "level": "",
+      "description": "",
+      "logoUrl": ""
+    },
+    {
+      "id": "honor-my4af1kb-g2p6",
+      "title": "校一等奖学金",
+      "issuer": "Wuhan University of Technology",
+      "date": "09/2021",
+      "level": "",
       "description": "",
       "logoUrl": ""
     }
