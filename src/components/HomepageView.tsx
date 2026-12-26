@@ -40,7 +40,6 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
 }) => {
   const { basics, news, education, papers, internships, honors, settings } = data;
   const [bioLang, setBioLang] = useState<'zh' | 'en'>(basics.bioEn ? 'en' : 'zh');
-  const [openAbstractId, setOpenAbstractId] = useState<string | null>(null);
   const [openBibtexId, setOpenBibtexId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
@@ -133,7 +132,6 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                   paper.authors,
                   basics.highlightAuthorNames
                 );
-                const isAbstractOpen = openAbstractId === paper.id;
                 const isBibtexOpen = openBibtexId === paper.id;
                 const primaryUrl =
                   paper.links.pdf || paper.links.arxiv || paper.links.code;
@@ -246,24 +244,11 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                             Project
                           </a>
                         )}
-                        {paper.abstract && (
-                          <button
-                            type="button"
-                            className="paper-link-chip"
-                            onClick={() => {
-                              setOpenBibtexId(null);
-                              setOpenAbstractId(isAbstractOpen ? null : paper.id);
-                            }}
-                          >
-                            Abstract
-                          </button>
-                        )}
                         {paper.bibtex && (
                           <button
                             type="button"
                             className="paper-link-chip"
                             onClick={() => {
-                              setOpenAbstractId(null);
                               setOpenBibtexId(isBibtexOpen ? null : paper.id);
                             }}
                           >
@@ -271,10 +256,6 @@ export const HomepageView: React.FC<HomepageViewProps> = ({
                           </button>
                         )}
                       </div>
-
-                      {isAbstractOpen && paper.abstract && (
-                        <div className="paper-drawer">{paper.abstract}</div>
-                      )}
 
                       {isBibtexOpen && paper.bibtex && (
                         <div className="paper-drawer">
